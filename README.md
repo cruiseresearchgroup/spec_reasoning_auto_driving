@@ -1,0 +1,135 @@
+# Reasoning-aware Speculative Decoding for Efficient VLA Models in Autonomous Driving
+
+Code, checkpoints and demo for **FlatRoPE** (a 1D rotary draft that reads the trajectory history instead of the vision
+tokens) and **Action-aware RL (AARL)** post-training of speculative-decoding drafts, applied to four open driving VLAs:
+**Alpamayo-R1**, **Alpamayo-R1.5**, **AutoVLA** and **ORION**. The project page with the demo videos is
+[`docs/index.md`](docs/index.md) (GitHub-flavoured Markdown; also serves as the GitHub Pages index).
+
+```
+spec_vla_release/
+├── alpamayo/      Alpamayo-R1 / R1.5: DFlash + EAGLE-3 drafts, FlatRoPE (1D) / 3D M-RoPE, SFT + AARL trainers, evaluators
+├── autovla/       AutoVLA (Qwen2.5-VL-3B): speculative_decoding/ package (drop into the official AutoVLA repo)
+├── orion/         ORION (LLaVA/LLaMA LM): DFlash / EAGLE-3 drafts, SFT + AARL trainers, evaluators
+├── demo/          multi-GPU demo (Jetson AGX Thor / L40S / H100): per-decision runners, race-video renderer, test-off evaluators, figure scripts
+├── checkpoints/   released drafts (see checkpoints/README.md; weights are distributed separately, ~28 GB)
+├── docs/          project page (index.md) and its assets (figures, GIF previews, compressed demo MP4s)
+└── LICENSE        Apache-2.0 for our code (third-party terms listed below)
+```
+
+## What is in the method
+
+* **Two-reasoner decoding.** The unmodified VLA is the *deliberative* reasoner (verifier); a small block-diffusion
+  (DFlash) or chain (EAGLE-3) draft is the *routine* reasoner that continues the chain-of-causation from the ego
+  trajectory history. Standard speculative decoding keeps the output identical to greedy decoding of the target.
+* **FlatRoPE.** The draft uses plain 1D rotary positions instead of the target's 3D M-RoPE. This breaks the rotational
+  symmetry of neighbouring vision patches and moves the draft's attention budget from vision tokens to the trajectory
+  history. In the code this is the *default* draft (`DFlashDraftModel`, `build_dflash_draft_for_qwen3vl`); the 3D
+  baseline is `--use_mrope3d_draft` at training time and `DFlashDraftMRoPE3DModel` / `vlm_spec_generate_3d` at inference.
+* **AARL.** A post-training stage on the SFT draft: K rollouts per rejection block, GRPO advantage from an action-quality
+  reward (trajectory error of the target's action head on the draft's continuation) plus token match, and a KL anchor to
+  a static reference draft (`train_dflash_rl_action_v5*.py`, `train_eagle3_rl_action_v2*.py`, `train_draft_aarl_v5.py`,
+  `train_dflash_rl_action_orion.py`).
+
+## Quick start (Alpamayo-R1.5, DFlash FlatRoPE)
+
+```bash
+cd alpamayo
+# env: follow alpamayo/README.md (uv venv), then
+export PYTHONPATH=$PWD/src:$PWD/src/dflash:$PYTHONPATH
+export PROCESSOR_PATH=/path/to/Qwen3-VL-2B-Instruct
+
+# 1. cache the target's greedy chain-of-causation outputs for the training clips
+python scripts/python/training/generate_target_outputs_alpamayo15.py --target_path /path/to/Alpamayo-1.5-10B \
+    --clips_dir /path/to/alpamayo_clips --output_dir /path/to/target_coc_outputs_alpamayo15
+
+# 2. FlatRoPE SFT (default = 1D rotary draft; add --use_mrope3d_draft for the 3D M-RoPE baseline)
+torchrun --nproc_per_node=8 scripts/python/training/train_dflash_distillation_v7_alpamayo15.py \
+    --target_path /path/to/Alpamayo-1.5-10B --target_outputs_dir /path/to/target_coc_outputs_alpamayo15 \
+    --clips_dir /path/to/alpamayo_clips --output_dir runs/r15_dflash_L4_b16_flatrope \
+    --num_draft_layers 4 --block_size 16 --num_target_features 5 --num_epochs 30 --lr 1e-4 \
+    --allow_partial_blocks --overlapping_blocks --random_mask
+
+# 3. AARL on the SFT draft
+torchrun --nproc_per_node=8 scripts/python/training/train_dflash_rl_action_v5_alpamayo15.py \
+    --target_path /path/to/Alpamayo-1.5-10B --target_outputs_dir /path/to/target_coc_outputs_alpamayo15 \
+    --init_draft_path runs/r15_dflash_L4_b16_flatrope/draft_epoch_16.pt --output_dir runs/r15_aarl \
+    --num_draft_layers 4 --block_size 16 --k_samples 32 --k_chunk_size 4 --kl_weight 0.02 --lr 1e-5 --num_epochs 2
+
+# 4. accepted length + reasoning / end-to-end speedup on a clip set (real decoding loop, greedy, batch 1)
+python scripts/python/evaluation/eval_spec_alpamayo15.py --target_path /path/to/Alpamayo-1.5-10B \
+    --clips_dir /path/to/target_coc_outputs_alpamayo15_offshelf --num_clips 300 --offset 0 \
+    --draft flatrope:checkpoints/alpamayo_r15/dflash_L4_b16_flatrope_sft_e16.pt:4:16:1d \
+    --draft aarl:checkpoints/alpamayo_r15/dflash_L4_b16_flatrope_aarl_offshelf.pt:4:16:1d \
+    --draft mrope3d:checkpoints/alpamayo_r15/dflash_L4_b16_3Dmrope_sft_e16.pt:4:16:3d --output_json out.json
+```
+Alpamayo-R1 uses the same scripts without the `_alpamayo15` suffix (`generate_target_outputs.py`,
+`train_dflash_distillation_v7.py`, `train_dflash_rl_action_v5.py`, evaluator `e2e_spec_test.py`). EAGLE-3 drafts:
+`train_eagle3*.py`, `train_eagle3_rl_action_v2*.py`, `eval_eagle3_spec_alpamayo15.py` / `e2e_eagle3_spec_test*.py`.
+AutoVLA and ORION: see `autovla/README.md` and `orion/README.md`.
+
+## Checkpoints
+
+One draft checkpoint per target model is on the Hugging Face Hub: https://huggingface.co/anhdungdinh/spec-vla-drafts (6 GB; `checkpoints/HF_SELECTION.txt` lists the five files, `checkpoints/hf_upload.py` reproduces the upload). The full set of released checkpoints is described in `checkpoints/README.md`.
+
+**Alpamayo-2 Edge (2B).** The recipe also ports to the Cosmos3-Edge backbone of NVIDIA Alpamayo-2 Edge: see `alpamayo/README.md`, section *Speculative Decoding for Alpamayo-2 Edge* (training / inference code under `alpamayo/scripts/python/training/a2e/` and `alpamayo/src/alpamayo_r1/models/dflash_draft_cosmos3.py`; two draft checkpoints under `checkpoints/alpamayo2_edge/`).
+
+
+`checkpoints/README.md` lists every released draft with its table row and md5.
+
+Numbers as in Table 1 of the paper: accepted length L per verification step, reasoning speedup and end-to-end speedup
+over the target's own autoregressive decoding, on the on-shelf (held-out clips of the training distribution) and off-shelf
+(official evaluation split) tests; L40S unless stated.
+
+| target | draft (K) | rotary | on-shelf L / reasoning / e2e | off-shelf L / reasoning / e2e |
+|---|---|---|---|---|
+| Alpamayo-R1 | DFlash L4 (16) | 3D M-RoPE | 4.73 / 3.04x / 1.46x | 5.36 / 3.54x / 1.51x |
+| Alpamayo-R1 | DFlash L4 (16) | FlatRoPE (ours) | 5.10 / 3.24x / 1.50x | 5.33 / 3.54x / 1.51x |
+| Alpamayo-R1 | DFlash L4 (16) | FlatRoPE + AARL (ours) | 5.10 / 3.24x / 1.50x | 5.38 / 3.54x / 1.51x |
+| Alpamayo-R1 | EAGLE-3 (16) | 3D M-RoPE | 7.03 / 1.78x / 1.32x | 7.74 / 1.96x / 1.36x |
+| Alpamayo-R1 | EAGLE-3 (16) | FlatRoPE (ours) | 6.92 / 1.74x / 1.30x | 7.79 / 1.98x / 1.38x |
+| Alpamayo-R1 | EAGLE-3 (16) | FlatRoPE + AARL (ours) | 7.07 / 1.80x / 1.31x | 7.81 / 2.02x / 1.41x |
+| Alpamayo-R1.5 | DFlash L4 (16) | 3D M-RoPE | 5.63 / 3.72x / 1.51x | 6.56 / 4.51x / 1.55x |
+| Alpamayo-R1.5 | DFlash L2 (8) | FlashDrive (released drafter) | 3.52 / 2.46x / 1.38x | 3.58 / 2.51x / 1.38x |
+| Alpamayo-R1.5 | DFlash L4 (16) | FlatRoPE (ours) | 5.80 / 3.93x / 1.53x | 6.62 / 4.66x / 1.56x |
+| Alpamayo-R1.5 | DFlash L4 (16) | FlatRoPE + AARL (ours) | 5.86 / 3.99x / 1.54x | 6.66 / 4.70x / 1.57x |
+| Alpamayo-R1.5 | EAGLE-3 (16) | 3D M-RoPE | 7.29 / 1.80x / 1.30x | 8.59 / 2.13x / 1.37x |
+| Alpamayo-R1.5 | EAGLE-3 (16) | FlatRoPE (ours) | 7.69 / 1.90x / 1.32x | 8.72 / 2.17x / 1.37x |
+| Alpamayo-R1.5 | EAGLE-3 (16) | FlatRoPE + AARL (ours) | 7.92 / 1.96x / 1.34x | 8.91 / 2.20x / 1.38x |
+| AutoVLA | DFlash L3 (8) | 3D M-RoPE | 2.99 / 2.42x / 2.30x | 2.66 / 1.98x / 2.21x |
+| AutoVLA | DFlash L3 (8) | FlatRoPE (ours) | 3.07 / 2.43x / 2.38x | 2.73 / 2.19x / 2.19x |
+| AutoVLA | DFlash L3 (8) | FlatRoPE + AARL (ours) | 3.07 / 2.45x / 2.39x | 2.74 / 2.28x / 2.28x |
+| ORION | DFlash L4 (16) | FlatRoPE (native 1D) | 5.68 / 2.74x / 2.59x | 3.84 / 1.98x / 1.91x |
+| ORION | DFlash L4 (16) | FlatRoPE + AARL (ours) | 6.31 / 3.00x / 2.81x | 4.04 / 2.06x / 1.99x |
+| ORION | EAGLE-3 (8) | FlatRoPE (native 1D) | 6.38 / 3.83x / 3.48x | 5.54 / 3.34x / 3.08x |
+| ORION | EAGLE-3 (8) | FlatRoPE + AARL (ours) | 6.64 / 3.98x / 3.60x | 5.64 / 3.39x / 3.12x |
+
+(accepted tokens per step / end-to-end speedup). Jetson AGX Thor and H100 NVL measurements with identical code are in the
+project page and `demo/`.
+
+## Demo
+
+`demo/` holds the per-decision runners that produced the race videos (AR vs speculative on the same frozen inputs, on a
+Jetson AGX Thor, an L40S and an H100 NVL), the renderer, the test-off evaluators used for the appendix figures and the
+figure scripts. Compressed sample videos and GIF previews are embedded in `docs/index.md`; the full-quality set (170 videos, 5.4 GB) is
+distributed with the checkpoints.
+
+## Third-party code and licences
+
+* `alpamayo/` is a fork of [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) (Apache-2.0); `alpamayo/src/alpamayo1_5`
+  mirrors the Alpamayo-1.5 package; `alpamayo/src/dflash` derives from the DFlash reference implementation.
+* `autovla/speculative_decoding` is our code; it runs inside the official AutoVLA repository, which is released under the
+  UCLA Academic Software License (not redistributed here).
+* `orion/` scripts run against the official ORION repository (mmcv-based) for target-output generation; the drafts,
+  trainers and evaluators themselves are pure PyTorch.
+* Our additions are Apache-2.0 (see `LICENSE`).
+
+## Citation
+
+```bibtex
+@inproceedings{anonymous2027reasoningaware,
+  title     = {Reasoning-aware Speculative Decoding for Efficient Vision-Language-Action Models in Autonomous Driving},
+  author    = {Anonymous},
+  booktitle = {Under review},
+  year      = {2027}
+}
+```

@@ -1,0 +1,19 @@
+release_file	source	table_row	md5
+alpamayo_r15/dflash_L4_b16_3Dmrope_sft_e16.pt	runs/alpamayo15/r15_dflash_L4_b16_3d_ep30_v3excl/draft_epoch_16.pt	R1.5 DFlash 3D M-RoPE K16 (on 5.46 / off 6.39)	c6b0f924b651d891e435114131c4877b
+alpamayo_r15/dflash_L4_b16_flatrope_sft_e16.pt	runs/alpamayo15/r15_dflash_L4_b16_1d_ep30_v3excl/draft_epoch_16.pt	R1.5 DFlash FlatRoPE K16 (on 5.58 / off 6.48)	ca560637b7451d68f989c11700d3a51f
+alpamayo_r15/dflash_L4_b16_flatrope_aarl_onshelf.pt	runs/alpamayo15/r15_aarl_L4_b16_1d_sweep_lr1e5ep2_v3excl/draft_step_16750.pt	R1.5 DFlash FlatRoPE+AARL K16 on-shelf 5.67 (lr1e5ep2 s16750)	22230ceeb9f454e7743c3fe468fc2a2a
+alpamayo_r15/dflash_L4_b16_flatrope_aarl_offshelf.pt	runs/alpamayo15/r15_aarl_L4_b16_1d_sweep_kl0_v3excl/draft_final.pt	R1.5 DFlash FlatRoPE+AARL K16 off-shelf 6.50 (kl0 final)	2c486592d6d134ea4a50c9e457933845
+alpamayo_r15/dflash_L2_b8_fullctx_flatrope_sft_e4.pt	runs/alpamayo15/r15_dflash_L2_b8_1d_ep30_v3excl/draft_epoch_4.pt	R1.5 DFlash L2 full-context K8 on-shelf 3.26	618233dfcd2ad57c005b42de0a60fcd1
+alpamayo_r15/dflash_L2_b8_fullctx_flatrope_sft_e5.pt	runs/alpamayo15/r15_dflash_L2_b8_1d_ep30_v3excl/draft_epoch_5.pt	R1.5 DFlash L2 full-context K8 off-shelf 3.53	e77a7aea1af7875ed672fefbffcb0aad
+alpamayo_r15/dflash_L2_b8_fdrecipe_ctx8_flatrope_sft_e8.pt	runs/alpamayo15/r15_dflash_L2_b8_1d_ep30_fdctx8_v3excl/draft_epoch_8.pt	R1.5 DFlash L2 FlashDrive-recipe K8 (on 3.24 / off 3.46)	8fa4d3cb99b7c3970aac469f12341243
+alpamayo_r15/dflash_L2_b8_fdrecipe_ctx8_aarl_onshelf.pt	runs/alpamayo15/r15_aarl_L2_b8_1d_sweep_fd_lr1e5_v3excl/draft_step_4500.pt	R1.5 FlashDrive-recipe+AARL K8 on-shelf 3.31 (s4500)	f5e9f3b9fa1714b368103d15d41f496a
+alpamayo_r15/dflash_L2_b8_fdrecipe_ctx8_aarl_offshelf.pt	runs/alpamayo15/r15_aarl_L2_b8_1d_sweep_fd_lr1e5_v3excl/draft_step_1250.pt	R1.5 FlashDrive-recipe+AARL K8 off-shelf 3.51 (s1250)	39567dcb4e2955c951cd0f610a98c032
+alpamayo_r15/eagle3_3Dmrope_sft_e16.pt	runs/alpamayo15/r15_eagle3_3d/draft_epoch_16.pt	R1.5 EAGLE-3 3D M-RoPE K16/K8 (on 7.29/5.46, off 8.59/6.02)	38d43f6ee7a71a7971a83aed28bbafd7
+alpamayo_r15/eagle3_flatrope_sft_s85000.pt	runs/alpamayo15/r15_eagle3_1d/draft_step_85000.pt	R1.5 EAGLE-3 FlatRoPE K16/K8 (on 7.69/5.55, off 8.72/5.97)	ee844f03e834353cfb13bff42422ba02
+alpamayo_r15/eagle3_flatrope_aarl_onshelf.pt	runs/alpamayo15/r15_eagle_aarl_1d_b16_sweep_f1_v3excl/draft_step_5750.pt	R1.5 EAGLE-3 FlatRoPE+AARL K16 on-shelf 7.92 (f1 s5750)	0008feedb11e2d3173ebfb4c82da2428
+alpamayo_r15/eagle3_flatrope_aarl_offshelf.pt	runs/alpamayo15/r15_eagle_aarl_1d_b16_sweep_nofilt_v3excl/draft_step_750.pt	R1.5 EAGLE-3 FlatRoPE+AARL K16 off-shelf 8.91 (nofilt s750)	94777ddff17cc9760290c344ecb6d458
+orion/dflash_L4_b16_flatrope_sft_final.pt	runs/orion/draft_l4_bs16_mlm/draft_final.pt	ORION DFlash FlatRoPE K16 (on 5.68 / off 3.84)	7bc488f8bc938df726d24e3fb51caff6
+orion/dflash_L4_b16_flatrope_aarl_final.pt	runs/orion/aarl_lr1e5/draft_final.pt	ORION DFlash FlatRoPE+AARL K16 (on 6.31 / off 4.04)	3a3f504f70559570b96ca3f5be929b24
+orion/eagle3_flatrope_sft_final.pt	runs/orion/eagle3_1d_mlm/draft_final.pt	ORION EAGLE-3 FlatRoPE K8 (TF on 6.38 / off 6.07)	26755292d8ace893cdde9dd4041253a7
+orion/eagle3_flatrope_aarl_s16500.pt	runs/orion/eagle_aarl_textonly/draft_step_16500.pt	ORION EAGLE-3 FlatRoPE+AARL K8 (TF on 6.48 / off 6.12)	fef299191e1fa7bd3431148da3f9ab61
+(external)	models/flashdrive/Alpamayo-1.5-10B-DFlash	R1.5 FlashDrive released drafter (z-lab/Alpamayo-1.5-10B-DFlash), not ours	-
