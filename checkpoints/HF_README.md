@@ -22,7 +22,7 @@ Layout: `<target>/<draft>.pt`. Code, training recipes and evaluation scripts: se
 
 | file | target | draft | held-out accepted tokens / step |
 |---|---|---|---|
-| `alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_final.pt` | Alpamayo-R1 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-on 4.94 / test-off 5.27 (this file) |
+| `alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt` | Alpamayo-R1 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-on 5.03 / test-off 5.38 (SFT epoch 15: on 5.06 / off 5.31) |
 | `alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt` | Alpamayo-R1.5 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-off 6.66 (SFT epoch 8: on 5.80 / off 6.62) |
 | `alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt` | Alpamayo-2 Edge (2B) | DFlash L2, block 16, FlatRoPE | test 5.64 / test-off 6.00 (reasoning clips) |
 | `autovla/dflash_L3_b8_flatrope_aarl_s2500.pt` | AutoVLA | DFlash L3, block 8, FlatRoPE + AARL | test-off 2.74 (SFT: on 3.07 / off 2.73) |

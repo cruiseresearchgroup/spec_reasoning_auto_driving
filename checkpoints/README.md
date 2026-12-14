@@ -11,15 +11,14 @@ The target models are not included: Alpamayo-R1-10B / Alpamayo-1.5-10B (HuggingF
 
 **Numbers.** Table 1 of the paper reports the mean over three training seeds for every row; the files here are single
 seeds and the numbers in this table are the values measured for each file (test-on / test-off accepted tokens per
-verification step, L40S). The R1.5 DFlash L4 rows follow the paper's best-epoch convention (epoch 8 of the 30-epoch SFT,
-AARL from that epoch with G = 32 rollouts and Nc = 5).
+verification step, L40S). The R1 and R1.5 DFlash L4 rows follow the paper's best-epoch convention (R1: epoch 15 of the 22k-clip SFT and AARL from it;
+R1.5: epoch 8 of the 30-epoch SFT and AARL from it with G = 32 rollouts and Nc = 5).
 
 | file | size (MB) | table row | md5 |
 |---|---|---|---|
-| `alpamayo_r1/dflash_L4_b16_3Dmrope_sft_final.pt` | 1711 | R1 DFlash 3D M-RoPE K16 (22k draft; off 5.40, on 4.73 three-split) | `cf3633fb90d7588967c99736b70d1807` |
-| `alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_final.pt` | 1711 | R1 DFlash FlatRoPE+AARL K16 off-shelf 5.27 (G3 final) | `b667472c83d43d5c99d37139a147c315` |
-| `alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_s2500.pt` | 1711 | R1 DFlash FlatRoPE+AARL K16 on-shelf 4.95 (G3 s2500) | `08cc005d15605e4fd8c3bbe467a10bde` |
-| `alpamayo_r1/dflash_L4_b16_flatrope_sft_final.pt` | 1711 | R1 DFlash FlatRoPE K16 (22k draft; off 5.27, on 4.95 three-split) | `93fa1a856f5465164074ba9f8a02195d` |
+| `alpamayo_r1/dflash_L4_b16_3Dmrope_sft_e15.pt` | 1711 | R1 DFlash 3D M-RoPE K16 epoch 15 (on 4.84 / off 5.36) | `c546ba149895ee66bad46a027e9265a0` |
+| `alpamayo_r1/dflash_L4_b16_flatrope_sft_e15.pt` | 1711 | R1 DFlash FlatRoPE K16 epoch 15 (on 5.06 / off 5.31; AARL init) | `33b86b53180df9e492852f5b91c92ede` |
+| `alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt` | 1711 | R1 DFlash FlatRoPE+AARL K16 (on 5.03 / off 5.38; step 18750) | `08eeb4f6ed804adb12f3824d28a08274` |
 | `alpamayo_r1/eagle3_3Dmrope_sft_final.pt` | 537 | R1 EAGLE-3 3D M-RoPE K16 (22k draft; off 7.74, on 7.03 three-split) | `6828582f5cb3d25428744b01df00f3b7` |
 | `alpamayo_r1/eagle3_flatrope_aarl_E3_s500.pt` | 537 | R1 EAGLE-3 FlatRoPE+AARL K16 on-shelf 7.03 three-split (E3 s500) | `1ec0f8ab21ff58e0527a17d49cc0e626` |
 | `alpamayo_r1/eagle3_flatrope_aarl_E6_s1000.pt` | 537 | R1 EAGLE-3 FlatRoPE+AARL K16 off-shelf 7.81 (E6 s1000) | `0e574e3a71a95ed6b0c10eb53a7d0639` |

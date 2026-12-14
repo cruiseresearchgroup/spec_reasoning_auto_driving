@@ -1,8 +1,4 @@
 release_file	source(hpc)	table_row	md5
-alpamayo_r1/dflash_L4_b16_3Dmrope_sft_final.pt	/path/to/workspace/runs/dflash_L4_20k_ep30_ceonly_3d_hpc/draft_final.pt	R1 DFlash 3D M-RoPE K16 (22k draft; off 5.40, on 4.73 three-split)	cf3633fb90d7588967c99736b70d1807
-alpamayo_r1/dflash_L4_b16_flatrope_sft_final.pt	/path/to/workspace/runs/dflash_L4_20k_ep30_ceonly_hpc/draft_final.pt	R1 DFlash FlatRoPE K16 (22k draft; off 5.27, on 4.95 three-split)	93fa1a856f5465164074ba9f8a02195d
-alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_final.pt	/path/to/workspace/runs/G3_aarl_dflash_22kall_L4_1d_lr1e6/draft_final.pt	R1 DFlash FlatRoPE+AARL K16 off-shelf 5.27 (G3 final)	b667472c83d43d5c99d37139a147c315
-alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_s2500.pt	/path/to/workspace/runs/G3_aarl_dflash_22kall_L4_1d_lr1e6/draft_step_2500.pt	R1 DFlash FlatRoPE+AARL K16 on-shelf 4.95 (G3 s2500)	08cc005d15605e4fd8c3bbe467a10bde
 alpamayo_r1/eagle3_3Dmrope_sft_final.pt	/path/to/workspace/runs/eagle3_22k_3d_ep20_hpc/draft_final.pt	R1 EAGLE-3 3D M-RoPE K16 (22k draft; off 7.74, on 7.03 three-split)	6828582f5cb3d25428744b01df00f3b7
 alpamayo_r1/eagle3_flatrope_sft_final.pt	/path/to/workspace/runs/eagle3_22k_1d_ep20_hpc/draft_final.pt	R1 EAGLE-3 FlatRoPE K16 (22k draft; off 7.79, on 6.92 three-split)	994a5602af50c11269c46687dc21acff
 alpamayo_r1/eagle3_flatrope_aarl_E6_s1000.pt	/path/to/workspace/runs/E6_aarl_eagle3_22k_N5_max10_3ep/draft_step_1000.pt	R1 EAGLE-3 FlatRoPE+AARL K16 off-shelf 7.81 (E6 s1000)	0e574e3a71a95ed6b0c10eb53a7d0639
@@ -18,3 +14,6 @@ alpamayo_r15/dflash_L4_b16_3Dmrope_sft_e8.pt	/path/to/workspace/runs/alpamayo15/
 alpamayo_r15/dflash_L4_b16_flatrope_sft_e8.pt	/path/to/workspace/runs/alpamayo15/r15_dflash_L4_b16_1d_ep30_v3excl/draft_epoch_8.pt	R1.5 DFlash FlatRoPE K16 epoch 8 (on 5.80 / off 6.62; AARL init)	dbe8e74f651e536e3eab76ad677ebb6f
 alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s1750_onshelf.pt	/path/to/workspace/runs/alpamayo15/r15_aarl_L4_b16_1d_sweep_e8lr1e5ep2_v3excl/draft_step_1750.pt	R1.5 DFlash FlatRoPE+AARL K16 on-shelf 5.86 (G=32, Nc=5, step 1750)	0d06e593ce62cc2910bcd173c5875251
 alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt	/path/to/workspace/runs/alpamayo15/r15_aarl_L4_b16_1d_sweep_e8lr1e5ep2_v3excl/draft_step_8250.pt	R1.5 DFlash FlatRoPE+AARL K16 off-shelf 6.66 (G=32, Nc=5, step 8250)	f4561b4ee9d9cea0460ad3066e936581
+alpamayo_r1/dflash_L4_b16_3Dmrope_sft_e15.pt	/path/to/workspace/runs/r1/drafts/dflash_L4_20k_3d/draft_epoch_15.pt	R1 DFlash 3D M-RoPE K16 epoch 15 (on 4.84 / off 5.36)	c546ba149895ee66bad46a027e9265a0
+alpamayo_r1/dflash_L4_b16_flatrope_sft_e15.pt	/path/to/workspace/runs/r1/drafts/dflash_L4_20k_1d/draft_epoch_15.pt	R1 DFlash FlatRoPE K16 epoch 15 (on 5.06 / off 5.31; AARL init)	33b86b53180df9e492852f5b91c92ede
+alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt	/path/to/workspace/runs/r1/aarl/r1_aarl_L4_b16_1d_e8rcp_e15_k175/draft_step_18750.pt	R1 DFlash FlatRoPE+AARL K16 (on 5.03 / off 5.38; step 18750)	08eeb4f6ed804adb12f3824d28a08274

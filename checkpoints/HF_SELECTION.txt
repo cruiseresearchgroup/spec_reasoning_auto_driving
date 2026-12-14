@@ -1,5 +1,5 @@
 # one draft checkpoint per target model (DFlash FlatRoPE recipe; chosen on held-out test-off / test-on accepted length)
-alpamayo_r1/dflash_L4_b16_flatrope_aarl_G3_final.pt
+alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt
 alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt
 alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt
 autovla/dflash_L3_b8_flatrope_aarl_s2500.pt

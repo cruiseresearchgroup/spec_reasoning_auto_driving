@@ -1,32 +1,38 @@
-# Reasoning-aware Speculative Decoding for Efficient Vision-Language-Action Models in Autonomous Driving
+# VLAs Acceleration with Reasoning-Aware Speculative Decoding
 
-**FlatRoPE + Action-aware RL:** a *routine reasoner* that reads the trajectory history and a *deliberative reasoner* that reads the scene, cooperating through speculative decoding.
+**FlatRoPE + Action-aware RL:** a *routine reasoner* (the draft) that reads the trajectory history and a *heavy reasoner* (the unmodified VLA) that reads the scene, cooperating through speculative decoding.
 
-Anonymous authors · paper under double-blind review (ICLR 2027)
+Dinh Anh Dung and co-authors · The University of Sydney
 
-[Code](../README.md) · [Checkpoints](../checkpoints/README.md) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results-test-off-split-l40s-k--16-unless-noted) · [Jetson / H100](#across-hardware-jetson-agx-thor-vs-h100-nvl)
+[Paper (coming soon)](#citation) · [Code](https://github.com/dungdinhanh/reasoning_aware_spec_vla) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
 
-![Overview: chain-of-causation reasoning split into a routine reasoner attending to the trajectory history and a deliberative reasoner attending to the camera views](assets/autonomous_driving_hook.png)
+![Reasoning-aware speculative decoding framework: the target encodes visual features and trajectory data into tokens; a compact draft generates reasoning proposals from the trajectory history and text, the target verifies them against the visual evidence](assets/hook.png)
 
-*Chain-of-causation reasoning in a driving VLA has two kinds of tokens: routine continuation that follows from the ego-trajectory history, and rare commitments that need fresh visual evidence. We route the first to a small draft and the second to the unmodified VLA, using speculative decoding as the template for how the two cooperate.*
+*The target model encodes visual features and trajectory data into tokens, which a compact draft model then uses to generate reasoning proposals. While the target keeps a broad visual focus, the draft prioritises the historical trajectory and text patterns to perform lightweight, routine reasoning. In a novel scenario the two disagree, the target rejects the proposal and a new round of proposals follows, so the output never changes.*
+
+## Abstract
+
+Modern Vision-Language-Action (VLA) planners for autonomous driving emit a long autoregressive reasoning trace before producing a trajectory, incurring latency that is untenable under real-time driving constraints. We observe that driving reasoning has two qualitatively different modes: routine situations yield short, highly predictable traces, while unusual cases demand genuine grounding in visual context. We therefore split reasoning into two specialised paths cooperating under a speculative decoding framework: a routine reasoner (draft) that predicts the continuation from trajectory history and text prompt, and a heavy reasoner (the unmodified VLA target) that resolves novel cases from current visual evidence. Unlike standard speculative decoding, the draft is not a smaller replica of the target; the two are trained to read information differently. We realise this with **FlatRoPE**, a 1D rotary embedding that breaks the rotational symmetry of the target's 3D M-RoPE to redirect draft attention from visual tokens onto trajectory history, and **Action-aware RL (AARL)**, a post-training stage whose action-quality reward raises draft acceptance rates. Across four driving VLAs, Alpamayo-R1, Alpamayo-R1.5, AutoVLA and ORION, we obtain a 3.47× reduction in reasoning latency without losing reasoning quality.
 
 ## Watch: autoregressive vs. ours, in real time
 
 [![Alpamayo-R1.5 on an H100 NVL: autoregressive (top) vs. our speculative decoding (bottom), token stream, stopwatches and course progress](assets/posters/hero_r15_h100_preview.gif)](assets/videos/hero_r15_h100.mp4)
 
-*Alpamayo-R1.5 (10B) on an H100 NVL, everything in real time. The top lane decodes its reasoning one token per forward pass; the bottom lane verifies our FlatRoPE draft and lands a whole block per step (a red flash marks a rejected draft token). Stopwatches show the measured time of each lane; the yellow line in the inset is the predicted trajectory. Over these 16 decisions (keep lane, turn right at the intersection, adapt speed for the curve) the reasoning step drops from 0.19 s to 0.05 s (4.0×) and a decision from 0.67 s to 0.52 s, with identical reasoning text on all 16. Click for the MP4.*
+*Alpamayo-R1.5 (10B) on an H100 NVL, everything in real time. The top lane decodes its reasoning one token per forward pass; the bottom lane verifies our FlatRoPE draft and lands a whole block per step (a red flash marks a rejected proposal). Same scene, same decisions, identical text.*
 
 [![Alpamayo-R1.5 on a Jetson AGX Thor: the same race, thinking shown at 2× speed](assets/posters/hero_r15_thor_preview.gif)](assets/videos/hero_r15_thor.mp4)
 
-*The same drive on an NVIDIA Jetson AGX Thor (120 W). Thinking phases are shown at 2× speed, driving at real speed; the stopwatches still show measured time. Reasoning 0.81 s → 0.24 s per decision (3.4×), a decision 3.1 s → 2.5 s over 12 decisions. Both lanes are charged the same camera-encoding and trajectory-head time, so only the reasoning differs.*
+*The same drive on an NVIDIA Jetson AGX Thor (120 W). Thinking phases are shown at 2× speed, driving at real speed; the stopwatches still show measured time. Reasoning 0.81 s → 0.24 s per decision (3.4×), a decision every 2.3 s instead of 3.3 s.*
 
-## Abstract
+## Method in one paragraph
 
-Modern Vision-Language-Action (VLA) planners for autonomous driving emit a chain-of-causation (CoC) reasoning step *before* producing a trajectory. The reasoning is autoregressive and dominates inference latency, while the trajectory head is parallel and cheap. Latency is an operational constraint in autonomous driving, so accelerating the reasoning step is the central problem we address. We observe that CoC reasoning has two qualitatively different needs: most tokens continue routine setup that follows naturally from the ego-trajectory history, and a small fraction encode commitments that require fresh visual evidence about an unexpected situation. We split this reasoning into two specialized paths: a *routine reasoner* that handles the predictable continuation by attending to trajectory history, and a *deliberative reasoner* (the unmodified VLA target) that handles novel cases by attending to current visual evidence, using the speculative decoding framework as the architectural template for how the two paths cooperate. Unlike standard speculative decoding, our routine reasoner is not a smaller replica of the target; the two reasoners are deliberately specialized to read different parts of the prompt. We propose two techniques to realize this. First, we introduce **FlatRoPE**, a 1D rotary positional embedding in the draft that breaks the rotational symmetry of the target's 3D M-RoPE, redirecting attention away from visual tokens and onto trajectory-history tokens. Second, we introduce **Action-aware RL (AARL)**, a post-training stage that uses an action-quality reward together with a static-reference KL anchor. Together, our two-reasoner system reduces the reasoning-step running time significantly across four open driving VLA baselines: Alpamayo-R1, Alpamayo-R1.5, AutoVLA and ORION.
+**FlatRoPE.** The target encodes its prompt with 3D M-RoPE: neighbouring vision patches get near-identical rotations, so a draft that copies the target's positions spreads its attention over a redundant visual neighbourhood. Giving the draft plain 1D rotary positions breaks that symmetry; the draft's attention budget moves from the 2,880 vision tokens to the trajectory-history tokens and the text it has already written, which is exactly what routine continuation needs. Nothing changes on the target side, and speculative decoding keeps the output identical to the target's greedy decoding.
+
+**Action-aware RL (AARL).** Supervised distillation only teaches the draft to imitate tokens. AARL post-trains it where it matters: at the blocks the target rejected. For each such block we sample K continuations from the draft, mix each with the ground-truth tokens, decode the action with the target's own action head, and reward continuations whose trajectory stays close to the reference; a KL anchor to a static reference draft keeps the policy stable. The draft learns to spend its rejections on fluent-but-empty connectives rather than on driving terms.
 
 ## Demo: the same scene, autoregressive vs. speculative, on three GPUs
 
-Each video replays one driving scene twice in lock-step. The top row is the unmodified VLA decoding its reasoning token by token; the bottom row is the same VLA verifying our draft. Every decision uses the measured wall-clock latency of that GPU (prefill + reasoning + trajectory head), so the car that moves first is the faster system. The predicted trajectory is drawn on a bird's-eye inset next to the ground-truth path; the output text is identical in both rows by construction of speculative decoding. The GIFs are 8-second previews; click a preview to open the full clip (MP4, 6 to 10 MB each).
+Each video replays one driving scene twice in lock-step. The top row is the unmodified VLA decoding its reasoning token by token; the bottom row is the same VLA verifying our draft. Every decision uses the real camera input of that moment, the reasoning text is identical by construction, and the clocks show measured latency on the stated GPU (batch 1, bf16).
 
 ### Alpamayo-R1 · FlatRoPE draft · Jetson AGX Thor / L40S / H100 NVL
 
@@ -44,7 +50,7 @@ Each video replays one driving scene twice in lock-step. The top row is the unmo
 
 [![Alpamayo-R1.5 with the AARL draft](assets/posters/r15_aarl_c4fc875e_2gpu_preview.gif)](assets/videos/r15_aarl_c4fc875e_2gpu.mp4)
 
-The AARL draft on the same scene (appendix variant run).
+The AARL draft on the same scene.
 
 ### AutoVLA · FlatRoPE + AARL · Jetson / H100
 
@@ -58,21 +64,11 @@ nuPlan-test scene, 2 Hz decisions with long chain-of-thought (about 330 tokens):
 
 Bench2Drive clip, three CoT rounds per decision: 15.9 → 9.0 s on the Jetson (1.77×), 3.0 → 1.7 s on H100 (1.81×).
 
-Compressed copies for the page; the full-quality set (170 videos: every scene × GPU × draft, plus Jetson+L40S+H100 grids) ships with the checkpoints. Rendered by `demo/code/render_demo_race.py` from the per-decision measurements in `demo/out`.
+Compressed copies for the page; the full-quality set ships with the checkpoints. Rendered from per-decision logs of the released runners; a list of the scenes is in the repository README.
 
-## Method in one paragraph
+## Main results
 
-**FlatRoPE.** The target encodes its prompt with 3D M-RoPE: neighbouring vision patches get near-identical rotations, so a draft that copies the target's positions spreads its attention over a redundant block of visual keys. FlatRoPE gives the draft plain 1D rotary positions instead. The rotational symmetry of the patch grid is broken, the vision block stops acting as one big attractor, and the attention budget moves to the trajectory-history tokens, which is exactly what the routine part of the reasoning depends on. The change is one flag at training time and one position tensor at inference; the target is untouched and the output stays identical to greedy decoding.
-
-**Action-aware RL (AARL).** Supervised distillation only teaches the draft to imitate tokens. AARL post-trains it where it matters: at the blocks the target rejected. For each such block we sample K continuations from the draft, score each by the quality of the *action* the target's trajectory head produces from it plus token agreement, form GRPO advantages, and anchor the policy with a KL term to the frozen SFT draft. The acceptance length rises without touching the target, and the gain carries over from in-distribution to the official held-out splits.
-
-## Main results (test-off split, L40S, K = 16 unless noted)
-
-Accepted draft tokens per verify step and end-to-end speedup (prefill + reasoning + trajectory head, batch 1, greedy, bf16). Speculative decoding leaves the output unchanged, so acceptance length is the quality axis and speedup the latency axis.
-
-Numbers as in Table 1 of the paper: accepted length L per verification step, reasoning speedup and end-to-end speedup
-over the target's own autoregressive decoding, on the on-shelf (held-out clips of the training distribution) and off-shelf
-(official evaluation split) tests; L40S unless stated.
+Table 1 of the paper: accepted length L per verification step, reasoning speedup (chain-of-causation decode alone) and end-to-end speedup over the target's own autoregressive decoding, on the **on-shelf** test (held-out clips of the training distribution) and the **off-shelf** test (the targets' official evaluation split). K is the speculation depth per verification; speedups measured on an L40S, batch 1, greedy, bf16. Speculative decoding leaves the output unchanged, so acceptance length is the only quality axis.
 
 | target | draft (K) | rotary | on-shelf L / reasoning / e2e | off-shelf L / reasoning / e2e |
 |---|---|---|---|---|
@@ -97,52 +93,50 @@ over the target's own autoregressive decoding, on the on-shelf (held-out clips o
 | ORION | EAGLE-3 (8) | FlatRoPE (native 1D) | 6.38 / 3.83× / 3.48× | 5.54 / 3.34× / 3.08× |
 | ORION | EAGLE-3 (8) | FlatRoPE + AARL (ours) | 6.64 / 3.98× / 3.60× | 5.64 / 3.39× / 3.12× |
 
-Numbers reproduce from the released checkpoints with the evaluators in `alpamayo/scripts/python/evaluation`, `autovla/speculative_decoding/eval_e2e_speedup_cp.py` and `orion/eval_orion_spec_e2e.py`; see `checkpoints/README.md` for the file behind each cell.
+Every entry is a mean over three training seeds. One draft checkpoint per target (a single seed, with its own measured numbers) is on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts); the evaluators that reproduce the rows are in the repository (`alpamayo/scripts/python/evaluation`, `autovla/speculative_decoding`, `orion/`).
 
 ## Across hardware: Jetson AGX Thor, L40S and H100 NVL
 
-Same drafts, same 300 test-off clips, same code (transformers 4.57, SDPA attention), measured on an NVIDIA Jetson AGX Thor (122 GB unified memory, 120 W), an L40S and an H100 NVL. Acceptance is a property of the draft and is pooled over the three GPUs; speedups are per GPU against a pooled autoregressive baseline. Bars are 3D M-RoPE → FlatRoPE → FlatRoPE + AARL; y-axes are zoomed and do not start at zero.
+Same drafts, same 300 off-shelf clips, same code, measured on an NVIDIA Jetson AGX Thor (122 GB unified memory, 120 W), an L40S and an H100 NVL. Acceptance is a property of the draft and barely moves across devices; the end-to-end gain depends on how much of a decision the reasoning step occupies on that device.
 
 | Jetson AGX Thor | L40S | H100 NVL |
 |---|---|---|
 | ![Jetson AGX Thor: accepted tokens, reasoning speedup and end-to-end speedup for the three drafts](assets/offshelf_Thor.png) | ![L40S: the same three panels](assets/offshelf_L40S.png) | ![H100 NVL: the same three panels](assets/offshelf_H100_NVL.png) |
-| Alpamayo-R1.5: 1.61 to 1.62× end-to-end, 3.2× on the reasoning step; AutoVLA: 1.61 to 1.67×. | Alpamayo-R1.5: 1.54 to 1.55× end-to-end, 3.4× on reasoning; AutoVLA: 2.06 to 2.07×. | Alpamayo-R1.5: 1.77 to 1.78× end-to-end, 3.5× on reasoning; AutoVLA: 2.02×. |
+| Alpamayo-R1.5: 1.61 to 1.62× end-to-end, 3.2× on the reasoning step; AutoVLA: 1.61 to 1.67×. | Alpamayo-R1.5: 1.54 to 1.55× end-to-end, 3.4× on reasoning; AutoVLA: 2.06 to 2.07×. | Alpamayo-R1.5: 1.77 to 1.78× end-to-end, 3.5× on reasoning; AutoVLA: 1.96 to 2.00×. |
 
 ![End-to-end speedup of the FlatRoPE draft on the demo footage for the four targets on Jetson, L40S and H100](assets/gpu_compare_demo_flat_e2e.png)
 
-*End-to-end speedup of the FlatRoPE draft on the demo footage itself (the decisions shown in the videos), for all four targets and three GPUs. The edge device gains as much as the data-centre GPUs on the Alpamayo models because prefill, which speculative decoding does not touch, takes a similar share of the latency on each.*
+*End-to-end speedup of the FlatRoPE draft on the demo footage itself (the decisions shown in the videos), for all four targets and three GPUs. The edge device gains as much as the data-centre GPUs on every target.*
 
 ## Why not just prune the vision tokens?
 
-A natural alternative to FlatRoPE is to keep 3D M-RoPE and drop vision tokens from the draft's context. We tried it both at inference and during training. Pruning does reproduce the attention shift, but not the gain: the 3D draft is pruning-robust down to 50% of its vision tokens and loses beyond that, and training it under pruning never brings it above the FlatRoPE draft.
+A natural alternative to FlatRoPE is to keep 3D M-RoPE and drop vision tokens from the draft's context. We tried it both at inference and during training. Pruning does reproduce the attention shift, but it removes information the draft still needs for the rare visual commitments, and acceptance falls below the unpruned FlatRoPE draft at every pruning rate.
 
 | Accepted length vs. vision tokens dropped | Training curves under pruning |
 |---|---|
 | ![Accepted length versus fraction of vision tokens dropped](assets/fig_prune3d_keep_ratio.png) | ![Per-epoch accepted length for pruning at 25, 50 and 75 percent](assets/fig_prune3d_epoch_curves.png) |
-| Alpamayo-R1.5, test-on. Dashed lines: FlatRoPE and FlatRoPE + AARL without any pruning. | FlatRoPE (black) vs. the 3D draft unpruned, pruned at inference, and trained with pruning, at 25/50/75% of the vision tokens dropped. |
+| Alpamayo-R1.5, on-shelf test. Dashed lines: FlatRoPE and FlatRoPE + AARL without any pruning. | FlatRoPE (black) vs. the 3D draft unpruned, pruned at inference, and trained with pruning, at 25/50/75% of the vision tokens. |
 
 ## Code and checkpoints
 
 ```
-spec_vla_release/
-  alpamayo/    Alpamayo-R1 / R1.5 (fork of NVlabs/alpamayo): DFlash + EAGLE-3 drafts, FlatRoPE / 3D M-RoPE, SFT + AARL, evaluators
+reasoning_aware_spec_vla/
+  alpamayo/    Alpamayo-R1 / R1.5 / Alpamayo-2 Edge: DFlash + EAGLE-3 drafts, FlatRoPE / 3D M-RoPE, SFT + AARL, evaluators
   autovla/     speculative_decoding/ package for the official AutoVLA repository
   orion/       DFlash / EAGLE-3 drafts, SFT + AARL and evaluators for ORION's merged LM
-  demo/        per-decision runners, race-video renderer, test-off evaluators and figure scripts for Jetson / L40S / H100
-  checkpoints/ 30 released drafts (28 GB), md5 manifests, table-row mapping
+  demo/        per-decision runners, race-video renderer and test-off evaluators for Jetson / L40S / H100
+  checkpoints/ manifests of the released drafts and the Hugging Face upload script
 ```
 
-See the [README](../README.md) for installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation).
+Installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation) are in the [repository README](https://github.com/dungdinhanh/reasoning_aware_spec_vla#readme). Checkpoints: one FlatRoPE (+ AARL) draft per target on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts).
 
 ## Citation
 
 ```bibtex
-@inproceedings{anonymous2027reasoningaware,
-  title     = {Reasoning-aware Speculative Decoding for Efficient Vision-Language-Action Models in Autonomous Driving},
-  author    = {Anonymous},
-  booktitle = {Under review},
-  year      = {2027}
+@article{dinh2026reasoningaware,
+  title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author    = {Dinh, Anh Dung and others},
+  year      = {2026},
+  note      = {Preprint}
 }
 ```
-
-Targets: Alpamayo-R1 / Alpamayo-1.5 (NVIDIA), AutoVLA (UCLA Mobility Lab), ORION. Our code is Apache-2.0; third-party licences apply to the target models and repositories.

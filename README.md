@@ -1,17 +1,22 @@
-# Reasoning-aware Speculative Decoding for Efficient VLA Models in Autonomous Driving
+# VLAs Acceleration with Reasoning-Aware Speculative Decoding
+
+[Project page](https://dungdinhanh.github.io/reasoning_aware_spec_vla/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · Paper: coming soon
+
+![Reasoning-aware speculative decoding: the target encodes cameras and trajectory into tokens, a compact draft proposes the routine reasoning from the trajectory history and text, the target verifies against the visual evidence and rejects proposals in novel scenes](docs/assets/hook.png)
 
 Code, checkpoints and demo for **FlatRoPE** (a 1D rotary draft that reads the trajectory history instead of the vision
 tokens) and **Action-aware RL (AARL)** post-training of speculative-decoding drafts, applied to four open driving VLAs:
-**Alpamayo-R1**, **Alpamayo-R1.5**, **AutoVLA** and **ORION**. The project page with the demo videos is
-[`docs/index.md`](docs/index.md) (GitHub-flavoured Markdown; also serves as the GitHub Pages index).
+**Alpamayo-R1**, **Alpamayo-R1.5**, **AutoVLA** and **ORION**, plus the 2B **Alpamayo-2 Edge**. Across the four VLAs the
+reasoning step runs 3.47× faster on average with the output text unchanged. The project page with the demo videos is
+[`docs/index.md`](docs/index.md) (served by GitHub Pages from the `docs/` folder).
 
 ```
-spec_vla_release/
+reasoning_aware_spec_vla/
 ├── alpamayo/      Alpamayo-R1 / R1.5: DFlash + EAGLE-3 drafts, FlatRoPE (1D) / 3D M-RoPE, SFT + AARL trainers, evaluators
 ├── autovla/       AutoVLA (Qwen2.5-VL-3B): speculative_decoding/ package (drop into the official AutoVLA repo)
 ├── orion/         ORION (LLaVA/LLaMA LM): DFlash / EAGLE-3 drafts, SFT + AARL trainers, evaluators
 ├── demo/          multi-GPU demo (Jetson AGX Thor / L40S / H100): per-decision runners, race-video renderer, test-off evaluators, figure scripts
-├── checkpoints/   released drafts (see checkpoints/README.md; weights are distributed separately, ~28 GB)
+├── checkpoints/   released drafts: manifests, table-row mapping, Hugging Face upload script (weights on the Hub)
 ├── docs/          project page (index.md) and its assets (figures, GIF previews, compressed demo MP4s)
 └── LICENSE        Apache-2.0 for our code (third-party terms listed below)
 ```
