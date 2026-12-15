@@ -4,7 +4,7 @@
 
 </div>
 
-> **Note for reviewers.** This repository is the anonymous code release for our speculative-decoding work on Alpamayo-R1. It forks [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) and adds DFlash + EAGLE-3 draft models, AARL post-training, target-output generation, training/eval pipelines, and launch scripts for multi-cluster training. See **[Speculative Decoding for Alpamayo-R1](#speculative-decoding-for-alpamayo-r1)** below.
+> **Note.** This directory is the code release for our speculative-decoding work on Alpamayo-R1. It forks [NVlabs/alpamayo](https://github.com/NVlabs/alpamayo) and adds DFlash + EAGLE-3 draft models, AARL post-training, target-output generation, training/eval pipelines, and launch scripts for multi-cluster training. See **[Speculative Decoding for Alpamayo-R1](#speculative-decoding-for-alpamayo-r1)** below.
 
 <div align="center">
 

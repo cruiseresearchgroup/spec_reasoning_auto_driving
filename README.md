@@ -2,6 +2,9 @@
 
 [Project page](https://dungdinhanh.github.io/reasoning_aware_spec_vla/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · Paper: coming soon
 
+**Anh-Dung Dinh**<sup>1</sup>, **Simon Khan**<sup>2</sup>, **Flora D. Salim**<sup>1</sup><br>
+<sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
+
 ![Reasoning-aware speculative decoding: the target encodes cameras and trajectory into tokens, a compact draft proposes the routine reasoning from the trajectory history and text, the target verifies against the visual evidence and rejects proposals in novel scenes](docs/assets/hook.png)
 
 Code, checkpoints and demo for **FlatRoPE** (a 1D rotary draft that reads the trajectory history instead of the vision
@@ -131,10 +134,10 @@ distributed with the checkpoints.
 ## Citation
 
 ```bibtex
-@inproceedings{anonymous2027reasoningaware,
-  title     = {Reasoning-aware Speculative Decoding for Efficient Vision-Language-Action Models in Autonomous Driving},
-  author    = {Anonymous},
-  booktitle = {Under review},
-  year      = {2027}
+@article{dinh2026reasoningaware,
+  title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author    = {Dinh, Anh-Dung and Khan, Simon and Salim, Flora D.},
+  year      = {2026},
+  note      = {Preprint}
 }
 ```

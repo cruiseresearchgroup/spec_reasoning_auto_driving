@@ -2,7 +2,9 @@
 
 **FlatRoPE + Action-aware RL:** a *routine reasoner* (the draft) that reads the trajectory history and a *heavy reasoner* (the unmodified VLA) that reads the scene, cooperating through speculative decoding.
 
-Dinh Anh Dung and co-authors · The University of Sydney
+**Anh-Dung Dinh**<sup>1</sup> · **Simon Khan**<sup>2</sup> · **Flora D. Salim**<sup>1</sup>
+
+<sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
 
 [Paper (coming soon)](#citation) · [Code](https://github.com/dungdinhanh/reasoning_aware_spec_vla) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
 
@@ -135,7 +137,7 @@ Installation and the full command sequence (target-output caching → FlatRoPE S
 ```bibtex
 @article{dinh2026reasoningaware,
   title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
-  author    = {Dinh, Anh Dung and others},
+  author    = {Dinh, Anh-Dung and Khan, Simon and Salim, Flora D.},
   year      = {2026},
   note      = {Preprint}
 }
