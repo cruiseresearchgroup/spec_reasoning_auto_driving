@@ -176,6 +176,11 @@ def main():
         name, path, layers, block, rope = spec.split(":")
         layers, block = int(layers), int(block)
         print(f"\n=== {name}: {path} (L={layers} b={block} {rope}) ===")
+        try:
+            from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+            path = resolve_checkpoint(path)
+        except FileNotFoundError as e:
+            print(f"  {e}")
         if not os.path.exists(path):
             print("  MISSING ckpt, skipping"); continue
         fd_meta = None
