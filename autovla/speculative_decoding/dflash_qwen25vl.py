@@ -371,6 +371,11 @@ def _warm_start_from_target(draft, target_model, warm_start_layers=None):
     print(f"  [warm_start] Copied {copied}/{num_draft} layers from target")
 
 def load_draft_checkpoint(draft, checkpoint_path, device="cpu"):
+    try:
+        from .hf_ckpt import resolve_checkpoint
+    except ImportError:
+        from hf_ckpt import resolve_checkpoint
+    checkpoint_path = resolve_checkpoint(checkpoint_path)
     if checkpoint_path.endswith(".safetensors"):
         from safetensors.torch import load_file
         loaded = load_file(checkpoint_path, device=str(device))

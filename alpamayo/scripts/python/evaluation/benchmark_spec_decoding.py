@@ -32,6 +32,8 @@ def load_draft(target, draft_path: str, num_draft_layers: int, block_size: int, 
         mask_token_id=151643,
     ).to(torch.bfloat16).to(device).eval()
 
+    from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+    draft_path = resolve_checkpoint(draft_path)
     if draft_path.endswith('.safetensors'):
         from safetensors.torch import load_file
         state_dict = load_file(draft_path, device=device)

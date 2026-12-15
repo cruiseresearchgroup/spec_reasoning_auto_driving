@@ -169,6 +169,8 @@ def main():
             print(f"  FlashDrive draft: context_len={fd_meta['context_len']} "
                   f"target_layer_ids={fd_meta['target_layer_ids']} mask_token_id={fd_meta['mask_token_id']}")
         elif rope == "ctx":
+            from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+            path = resolve_checkpoint(path)
             raw = torch.load(path, map_location="cpu", weights_only=False)
             ck_tl = raw.get("target_layer_ids") or list(tlids)
             ck_ctx = int(raw.get("context_len") or 8)

@@ -49,6 +49,10 @@ def main():
         lcfg, num_draft_layers=args.num_draft_layers, block_size=args.block_size,
         mask_token_id=args.mask_token_id, num_target_features=args.num_target_features,
         target_layer_ids=tlids, dtype=DDT).to(dev).eval()
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from hf_ckpt import resolve_checkpoint
+    args.draft_path = resolve_checkpoint(args.draft_path)
     ck = torch.load(args.draft_path, map_location="cpu")
     sd = ck.get("state_dict", ck)
     missing, unexpected = core.load_state_dict(sd, strict=False)

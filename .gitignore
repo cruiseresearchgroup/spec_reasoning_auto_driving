@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 checkpoints/*/*.pt
 .DS_Store
+checkpoints/.cache/

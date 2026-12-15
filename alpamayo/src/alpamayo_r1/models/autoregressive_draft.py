@@ -159,6 +159,8 @@ def _wrap_ar_ckpt(state_dict, num_draft_layers: int,
     }
 
 def load_ar_draft_checkpoint(path: str, map_location=None) -> dict:
+    from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+    path = resolve_checkpoint(path)
     obj = torch.load(path, map_location=map_location, weights_only=False)
     if isinstance(obj, dict) and "state_dict" in obj:
         if "target_layer_ids" not in obj and "target_layer_idx" in obj:

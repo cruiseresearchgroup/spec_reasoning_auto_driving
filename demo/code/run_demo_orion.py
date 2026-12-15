@@ -146,6 +146,10 @@ def main():
     tlids = build_target_layer_ids(lm.config.num_hidden_layers, 5)
     draft = build_dflash_llama_draft(lm.config, num_draft_layers=args.num_draft_layers, block_size=args.block_size,
                                      mask_token_id=0, num_target_features=5, target_layer_ids=tlids, dtype=DDT).to(dev).eval()
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from hf_ckpt import resolve_checkpoint
+    args.draft_path = resolve_checkpoint(args.draft_path)
     ck = torch.load(args.draft_path, map_location="cpu", weights_only=False)
     missing, unexpected = draft.load_state_dict(ck.get("state_dict", ck), strict=False)
     print(f"[draft] {args.draft_path} L={args.num_draft_layers} K={args.block_size} tlids={tlids} missing={len(missing)} unexpected={len(unexpected)}", flush=True)

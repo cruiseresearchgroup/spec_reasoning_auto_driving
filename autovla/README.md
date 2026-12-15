@@ -33,3 +33,5 @@ python speculative_decoding/eval_e2e_speedup_cp.py --target_path AutoVLA_PDMS_89
     --draft_path checkpoints/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt --target_outputs_dir runs/autovla_target_outputs_nuplan_test \
     --num_draft_layers 3 --block_size 8 --num_clips 300 --eval_offset 0 --max_new_tokens 512
 ```
+The released draft [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) is downloaded from the Hugging Face Hub when
+`checkpoints/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt` does not exist locally.

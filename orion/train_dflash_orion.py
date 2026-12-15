@@ -88,6 +88,10 @@ def main():
         lcfg, num_draft_layers=args.num_draft_layers, block_size=args.block_size,
         mask_token_id=args.mask_token_id, num_target_features=args.num_target_features,
         target_layer_ids=tlids, dtype=DDT).to(dev)
+    if args.init:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from hf_ckpt import resolve_checkpoint
+        args.init = resolve_checkpoint(args.init)
     if args.init and os.path.exists(args.init):
         draft.load_state_dict(torch.load(args.init, map_location=dev)["state_dict"], strict=False)
     draft.train()

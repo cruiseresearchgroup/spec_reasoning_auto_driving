@@ -827,6 +827,8 @@ def main():
     n_target_layers = vlm.config.get_text_config().num_hidden_layers
     n_feat = args.num_target_features if args.num_target_features is not None else num_layers
     target_layer_ids = _btli(n_target_layers, n_feat)
+    from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+    args.init_draft_path = resolve_checkpoint(args.init_draft_path)
     _raw_meta = torch.load(args.init_draft_path, map_location="cpu", weights_only=False)
     _raw_meta = _raw_meta if isinstance(_raw_meta, dict) else {}
     if args.target_layer_ids:

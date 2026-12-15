@@ -66,10 +66,11 @@ torchrun --nproc_per_node=8 scripts/python/training/train_dflash_rl_action_v5_al
 # 4. accepted length + reasoning / end-to-end speedup on a clip set (real decoding loop, greedy, batch 1)
 python scripts/python/evaluation/eval_spec_alpamayo15.py --target_path /path/to/Alpamayo-1.5-10B \
     --clips_dir /path/to/target_coc_outputs_alpamayo15_offshelf --num_clips 300 --offset 0 \
-    --draft flatrope:checkpoints/alpamayo_r15/dflash_L4_b16_flatrope_sft_e16.pt:4:16:1d \
-    --draft aarl:checkpoints/alpamayo_r15/dflash_L4_b16_flatrope_aarl_offshelf.pt:4:16:1d \
-    --draft mrope3d:checkpoints/alpamayo_r15/dflash_L4_b16_3Dmrope_sft_e16.pt:4:16:3d --output_json out.json
+    --draft aarl:../checkpoints/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt:4:16:1d --output_json out.json
 ```
+Step 4 needs no local weights: [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) is downloaded from the Hugging Face Hub
+when the path does not exist. Further drafts are added with more `--draft name:path:layers:block:1d|3d` entries.
+
 Alpamayo-R1 uses the same scripts without the `_alpamayo15` suffix (`generate_target_outputs.py`,
 `train_dflash_distillation_v7.py`, `train_dflash_rl_action_v5.py`, evaluator `e2e_spec_test.py`). EAGLE-3 drafts:
 `train_eagle3*.py`, `train_eagle3_rl_action_v2*.py`, `eval_eagle3_spec_alpamayo15.py` / `e2e_eagle3_spec_test*.py`.
@@ -77,9 +78,19 @@ AutoVLA and ORION: see `autovla/README.md` and `orion/README.md`.
 
 ## Checkpoints
 
-One draft checkpoint per target model is on the Hugging Face Hub: https://huggingface.co/anhdungdinh/spec-vla-drafts (6 GB; `checkpoints/HF_SELECTION.txt` lists the five files, `checkpoints/hf_upload.py` reproduces the upload). The full set of released checkpoints is described in `checkpoints/README.md`.
+One draft checkpoint per target model is on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts) (6 GB in total):
 
-**Alpamayo-2 Edge (2B).** The recipe also ports to the Cosmos3-Edge backbone of NVIDIA Alpamayo-2 Edge: see `alpamayo/README.md`, section *Speculative Decoding for Alpamayo-2 Edge* (training / inference code under `alpamayo/scripts/python/training/a2e/` and `alpamayo/src/alpamayo_r1/models/dflash_draft_cosmos3.py`; two draft checkpoints under `checkpoints/alpamayo2_edge/`).
+| target | checkpoint (link to the file on the Hub) | draft |
+|---|---|---|
+| Alpamayo-R1 | [`alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt) | DFlash L4, K16, FlatRoPE + AARL |
+| Alpamayo-R1.5 | [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) | DFlash L4, K16, FlatRoPE + AARL |
+| Alpamayo-2 Edge | [`alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) | DFlash L2, K16, FlatRoPE |
+| AutoVLA | [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) | DFlash L3, K8, FlatRoPE + AARL |
+| ORION | [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) | DFlash L4, K16, FlatRoPE + AARL |
+
+**Automatic download.** Every draft loader in this repository resolves its checkpoint path through `resolve_checkpoint` (`hf_ckpt.py`): a path that exists is used as is; a missing path of the form `<anything>/checkpoints/<target>/<file>.pt` is downloaded from the Hub into that location (needs `huggingface_hub`, which the environments already install; `SPEC_VLA_HF_REPO` overrides the repository). So the commands in the READMEs run without a manual download step. `checkpoints/HF_SELECTION.txt` lists the five files and `checkpoints/hf_upload.py` reproduces the upload; the full set of released checkpoints is described in `checkpoints/README.md`.
+
+**Alpamayo-2 Edge (2B).** The recipe also ports to the Cosmos3-Edge backbone of NVIDIA Alpamayo-2 Edge: see `alpamayo/README.md`, section *Speculative Decoding for Alpamayo-2 Edge* (training / inference code under `alpamayo/scripts/python/training/a2e/` and `alpamayo/src/alpamayo_r1/models/dflash_draft_cosmos3.py`; two draft checkpoints under `checkpoints/alpamayo2_edge/`, the FlatRoPE one on the Hub: [`dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt)).
 
 
 `checkpoints/README.md` lists every released draft with its table row and md5.

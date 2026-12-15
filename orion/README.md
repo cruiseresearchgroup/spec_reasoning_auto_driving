@@ -25,5 +25,7 @@ python train_dflash_rl_action_orion.py --orion_llm models/orion_lm_merged_fp16 -
 python eval_orion_spec_e2e.py --orion_llm models/orion_lm_merged_fp16 --data_dir data/orion_splits/test_off \
     --draft_ckpt checkpoints/orion/dflash_L4_b16_flatrope_aarl_final.pt --num_draft_layers 4 --block_size 16 --num_clips 300 --skip_first 0
 ```
+The released draft [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) is downloaded from the Hugging Face Hub when
+`checkpoints/orion/dflash_L4_b16_flatrope_aarl_final.pt` does not exist locally.
 Under transformers >= 4.57 use `demo/code/offshelf/eval_offshelf_orion.py`, which runs the same evaluator on a
 `LlamaForCausalLM` export with `DynamicCache` (the legacy tuple cache is no longer accepted).

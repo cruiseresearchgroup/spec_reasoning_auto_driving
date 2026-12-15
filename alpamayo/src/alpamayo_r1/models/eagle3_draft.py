@@ -426,4 +426,6 @@ def save_eagle3_ckpt(model: Eagle3DraftModel, path: str):
     }, path)
 
 def load_eagle3_ckpt(path: str, map_location=None):
+    from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
+    path = resolve_checkpoint(path)
     return torch.load(path, weights_only=False, map_location=map_location)

@@ -34,6 +34,10 @@ def main():
     lm_head = _CastHead(lm.lm_head, DT)
 
     draft = build_eagle3_draft_for_llava(lm.config, tlids, args.rollout_length, dtype=DDT).to(dev).eval()
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    from hf_ckpt import resolve_checkpoint
+    args.draft_path = resolve_checkpoint(args.draft_path)
     ck = torch.load(args.draft_path, map_location="cpu")
     sd = ck.get("state_dict", ck)
     missing, unexpected = draft.load_state_dict(sd, strict=False)

@@ -198,6 +198,15 @@ def main():
     planner = load_planner(args.planner_path, device)
     print(f"LM dtype={DT} vocab={lcfg.vocab_size} planner params={sum(p.numel() for p in planner.parameters())/1e6:.0f}M", flush=True)
 
+
+    import os as _os, sys as _sys
+
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+
+    from hf_ckpt import resolve_checkpoint
+
+    args.init_draft_path = resolve_checkpoint(args.init_draft_path)
+
     ck = torch.load(args.init_draft_path, map_location="cpu")
     sd = ck.get("state_dict", ck)
     tlids = [int(x) for x in args.target_layer_ids.split(",")] if args.target_layer_ids else \

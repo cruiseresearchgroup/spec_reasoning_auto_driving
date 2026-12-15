@@ -10,6 +10,7 @@ from typing import Optional, Union
 import torch
 import torch.nn.functional as F
 from torch import nn
+from alpamayo_r1.models.hf_ckpt import resolve_checkpoint
 from transformers.models.qwen3.configuration_qwen3 import Qwen3Config
 
 from transformers import DynamicCache
@@ -106,6 +107,7 @@ def build_dflash_draft_for_qwen3vl(
     return draft.to(dtype=dtype)
 
 def load_draft_checkpoint(path: str, map_location="cpu") -> dict:
+    path = resolve_checkpoint(path)
     if path.endswith(".safetensors"):
         from safetensors.torch import load_file
         sd = load_file(path, device=str(map_location) if map_location != "cpu" else "cpu")
