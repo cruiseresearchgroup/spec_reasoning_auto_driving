@@ -40,8 +40,8 @@
       <p class="paper-aff"><sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory</p>
       <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">Paper · arXiv 2606.31160</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a><a href="#paper">Cite</a></p>
       <div class="logos">
-        <figure><img src="assets/logos/unsw.png" alt="UNSW Sydney" height="52"><figcaption>Authors' institution</figcaption></figure>
-        <figure><img class="on-dark" src="assets/logos/nvidia.png" alt="NVIDIA" height="52"><figcaption>Demo hardware and base models:<br>Jetson AGX Thor · Alpamayo · Cosmos</figcaption></figure>
+        <figure><img src="assets/logos/unsw.png" alt="UNSW Sydney" height="52"><figcaption>UNSW Sydney<br>Authors' institution</figcaption></figure>
+        <figure><img class="on-dark" src="assets/logos/nvidia.png" alt="NVIDIA" height="52"><figcaption>Collaborator<br>provided the Jetson AGX Thor for the demo</figcaption></figure>
       </div>
     </div>
   </div>
@@ -60,7 +60,7 @@
 </section>
 
 <section id="demo" class="band">
-  <p class="eyebrow"><span>01 / ON-DEVICE DEMO</span><span>Measured on NVIDIA Jetson AGX Thor</span></p>
+  <p class="eyebrow"><span>01 / ON-DEVICE DEMO</span><span>Measured on a Jetson AGX Thor provided by NVIDIA</span></p>
   <p class="kicker">THREE KINDS OF INPUT, TWO VLAS</p>
   <h2>The same drive, with and without the draft.</h2>
   <p class="lead">Each chapter replays twelve consecutive decisions, one every 0.4 s. Left column: the model's own autoregressive decoding. Right column: the same model with our FlatRoPE draft. Rows: Alpamayo-R1.5 (10B) and Alpamayo-2 Edge (2B). One wall clock runs for all four panels.</p>
@@ -280,7 +280,7 @@
 
 <footer>
   <p><b>ReasonSpec-VLA</b> Reasoning-aware speculative decoding for driving VLAs · Research demo · Recorded measurements</p>
-  <p>Demo latencies measured on an NVIDIA Jetson AGX Thor. Alpamayo and Cosmos are NVIDIA models; AutoVLA and ORION belong to their authors. This page is not affiliated with or endorsed by them.</p>
+  <p>We thank NVIDIA, our collaborator, for providing the Jetson AGX Thor on which the demo latencies were measured. Alpamayo and Cosmos are NVIDIA models; AutoVLA and ORION belong to their respective authors.</p>
 </footer>
 </body>
 </html>
