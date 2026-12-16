@@ -27,17 +27,16 @@
 <main id="top">
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow">REASONING-AWARE SPECULATIVE DECODING</p>
-    <h1>Routine reasoning is drafted.<br><em>Novel scenes are verified.</em></h1>
+    <p class="eyebrow">REASONSPEC-VLA · RESEARCH PAPER &amp; DEMO</p>
+    <h1>VLAs Acceleration with <em>Reasoning-Aware Speculative Decoding</em></h1>
+    <p class="paper-authors">Anh-Dung Dinh<sup>1</sup> · Simon Khan<sup>2</sup> · Flora D. Salim<sup>1</sup></p>
+    <p class="paper-aff"><sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory</p>
     <p class="intro">A driving VLA writes a sentence of reasoning before every plan, one token at a time. We let a small draft propose that sentence from the trajectory history, and the unmodified VLA checks it against the cameras in a single pass. The text is unchanged; the reasoning step is several times faster.</p>
     <div class="cta">
       <a class="btn primary" href="#demo">Watch it on a Jetson</a>
       <a class="btn" href="#replay">Step through a decision</a>
     </div>
     <div class="hero-paper">
-      <p class="paper-title"><a href="https://arxiv.org/abs/2606.31160">VLAs Acceleration with Reasoning-Aware Speculative Decoding</a></p>
-      <p class="paper-authors">Anh-Dung Dinh<sup>1</sup> · Simon Khan<sup>2</sup> · Flora D. Salim<sup>1</sup></p>
-      <p class="paper-aff"><sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory</p>
       <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">Paper · arXiv 2606.31160</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a><a href="#paper">Cite</a></p>
       <div class="logos">
         <figure><img src="assets/logos/unsw.png" alt="UNSW Sydney" height="52"><figcaption>UNSW Sydney<br>Authors' institution</figcaption></figure>
@@ -61,8 +60,23 @@
 
 <section id="demo" class="band">
   <p class="eyebrow"><span>01 / ON-DEVICE DEMO</span><span>Measured on a Jetson AGX Thor provided by NVIDIA</span></p>
+  <p class="kicker">THE IDEA IN ONE LINE</p>
+  <h2 class="tagline">Routine reasoning is drafted.<br><em>Novel scenes are verified.</em></h2>
+  <div class="idea">
+    <article class="idea-card draft">
+      <h3>Routine reasoning is drafted</h3>
+      <p>Most of the time the model repeats a familiar sentence, such as <q>Keep distance to the lead vehicle since it is directly ahead in our lane</q>. A small draft model writes that sentence from the car's recent trajectory and the words so far, and the VLA confirms all of it in one pass.</p>
+      <p class="example"><b>In the video:</b> UNSW chapter, 16 tokens committed in a single step. Reasoning takes 153 ms instead of 1148 ms.</p>
+    </article>
+    <article class="idea-card verify">
+      <h3>Novel scenes are verified</h3>
+      <p>When the situation calls for a different decision, such as <q>Accelerate to proceed through the intersection since the straight traffic light is green</q>, the draft's guess stops matching. The VLA, which looks at the cameras, rejects the proposal at the first wrong token and writes its own; the draft continues from there.</p>
+      <p class="example"><b>In the video:</b> Newtown chapter, three steps committing 1 + 11 + 4 tokens. Reasoning takes 437 ms instead of 1180 ms.</p>
+    </article>
+  </div>
+  <p class="lead">In both cases every token on screen is the VLA's own: the draft only saves the passes the VLA would have spent writing what it was going to write anyway. That is why the two columns of the video always show the same sentence, and why the right column finishes first.</p>
   <p class="kicker">THREE KINDS OF INPUT, TWO VLAS</p>
-  <h2>The same drive, with and without the draft.</h2>
+  <h3 class="sub">The same drive, with and without the draft.</h3>
   <p class="lead">Each chapter replays twelve consecutive decisions, one every 0.4 s. Left column: the model's own autoregressive decoding. Right column: the same model with our FlatRoPE draft. Rows: Alpamayo-R1.5 (10B) and Alpamayo-2 Edge (2B). One wall clock runs for all four panels.</p>
   <div class="video-frame">
     <video controls preload="none" poster="assets/posters/thor_demo_full.jpg" src="assets/videos/thor_demo_full.mp4"></video>
