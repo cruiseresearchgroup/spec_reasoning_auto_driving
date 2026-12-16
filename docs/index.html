@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VLAs Acceleration with Reasoning-Aware Speculative Decoding</title>
+<meta name="description" content="A small draft model writes the routine part of a driving VLA's reasoning from the trajectory history; the unmodified VLA verifies it against the cameras. Same text, 3.47x faster reasoning across four driving VLAs.">
+<meta name="citation_title" content="VLAs Acceleration with Reasoning-Aware Speculative Decoding">
+<meta name="citation_author" content="Anh Dung Dinh">
+<meta name="citation_author" content="Simon Khan">
+<meta name="citation_author" content="Flora Salim">
+<meta name="citation_publication_date" content="2026">
+<meta name="citation_arxiv_id" content="2606.31160">
+<meta name="theme-color" content="#14213a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213a'/%3E%3Cpath d='M6 21h6l3-10 4 14 3-8h4' fill='none' stroke='%23f6b352' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="replay-data.js?v=1"></script>
+<script defer src="app.js?v=1"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top">Spec<span class="brand-dot">·</span>VLA<span class="brand-caption">RESEARCH DEMO</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#demo">Demo</a><a href="#replay">Replay</a><a href="#method">Method</a><a href="#results">Results</a><a href="#devices">Devices</a><a href="#paper">Paper</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">REASONING-AWARE SPECULATIVE DECODING</p>
+    <h1>Routine reasoning is drafted.<br><em>Novel scenes are verified.</em></h1>
+    <p class="intro">A driving VLA writes a sentence of reasoning before every plan, one token at a time. We let a small draft propose that sentence from the trajectory history, and the unmodified VLA checks it against the cameras in a single pass. The text is unchanged; the reasoning step is several times faster.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">Watch it on a Jetson</a>
+      <a class="btn" href="#replay">Step through a decision</a>
+    </div>
+    <div class="hero-paper">
+      <p class="paper-title"><a href="https://arxiv.org/abs/2606.31160">VLAs Acceleration with Reasoning-Aware Speculative Decoding</a></p>
+      <p class="paper-authors">Anh-Dung Dinh<sup>1</sup> · Simon Khan<sup>2</sup> · Flora D. Salim<sup>1</sup></p>
+      <p class="paper-aff"><sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">Paper · arXiv 2606.31160</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a><a href="#paper">Cite</a></p>
+    </div>
+  </div>
+  <figure class="hero-figure">
+    <div class="figure-heading"><span class="tiny">TWO REASONERS, ONE SENTENCE</span><span class="figure-key">draft proposes · target verifies</span></div>
+    <img src="assets/hook.png" alt="Framework: the target VLA encodes cameras and trajectory into tokens; a compact draft proposes reasoning tokens from the trajectory history and text; the target verifies them against the visual evidence and rejects proposals in novel scenes.">
+    <figcaption>The target keeps its full visual attention. The draft reads the trajectory history and the text written so far. When they disagree, the target's token wins and the draft proposes again.</figcaption>
+  </figure>
+</section>
+
+<section class="stats" aria-label="Headline numbers">
+  <div><b>3.47×</b><span>faster reasoning on average across four driving VLAs</span></div>
+  <div><b>4.7×</b><span>on the 10B Alpamayo-R1.5, official evaluation split</span></div>
+  <div><b>5</b><span>targets: Alpamayo-R1, R1.5, 2 Edge, AutoVLA, ORION</span></div>
+  <div><b>0</b><span>changed tokens: greedy verification keeps the target's own text</span></div>
+</section>
+
+<section id="demo" class="band">
+  <p class="eyebrow"><span>01 / ON-DEVICE DEMO</span><span>Measured on NVIDIA Jetson AGX Thor</span></p>
+  <p class="kicker">THREE KINDS OF INPUT, TWO VLAS</p>
+  <h2>The same drive, with and without the draft.</h2>
+  <p class="lead">Each chapter replays twelve consecutive decisions, one every 0.4 s. Left column: the model's own autoregressive decoding. Right column: the same model with our FlatRoPE draft. Rows: Alpamayo-R1.5 (10B) and Alpamayo-2 Edge (2B). One wall clock runs for all four panels.</p>
+  <div class="video-frame">
+    <video controls preload="none" poster="assets/posters/thor_demo_full.jpg" src="assets/videos/thor_demo_full.mp4"></video>
+  </div>
+  <div class="table-wrap">
+  <table class="data">
+    <caption>Per-chapter numbers from the video · batch 1, bf16, per decision</caption>
+    <thead><tr><th>Input</th><th>Model</th><th class="num">Accepted tokens / step</th><th class="num">Reasoning</th><th class="num">End-to-end</th><th class="num">Same text</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">Dataset clip<small>PhysicalAI-AV, all cameras</small></td><td>Alpamayo-R1.5</td><td class="num">10.0</td><td class="num">4.7×</td><td class="num">1.41×</td><td class="num">12 / 12</td></tr>
+      <tr><td>Alpamayo-2 Edge</td><td class="num">9.0</td><td class="num">3.9×</td><td class="num">1.28×</td><td class="num">12 / 12</td></tr>
+      <tr><td rowspan="2">Dashcam, King Street, Newtown<small>front camera only, unseen country, left-hand traffic</small></td><td>Alpamayo-R1.5</td><td class="num">7.3</td><td class="num">3.4×</td><td class="num">1.48×</td><td class="num">12 / 12</td></tr>
+      <tr><td>Alpamayo-2 Edge</td><td class="num">9.4</td><td class="num">4.0×</td><td class="num">1.33×</td><td class="num">12 / 12</td></tr>
+      <tr><td rowspan="2">Handheld phone, UNSW campus<small>shaking picture, 70° lens, side views synthesised by NVIDIA Cosmos</small></td><td>Alpamayo-R1.5</td><td class="num">13.5</td><td class="num">5.4×</td><td class="num">1.56×</td><td class="num">12 / 12</td></tr>
+      <tr><td>Alpamayo-2 Edge</td><td class="num">6.7</td><td class="num">2.9×</td><td class="num">1.28×</td><td class="num">12 / 12</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="notes">
+    <p><b>Why end-to-end is smaller than reasoning.</b> A decision is prefill (encoding the cameras), reasoning, then the trajectory head. Only the reasoning is autoregressive, so only that part is accelerated; on the Thor the prefill alone takes about 1.6 s for Alpamayo-R1.5 and 0.47 s for Alpamayo-2 Edge.</p>
+    <p><b>Alpamayo-2 Edge reasons only when needed.</b> On ordinary frames it emits a short <code>&lt;NOMINAL&gt;</code> marker instead of a sentence; accepted length is averaged over the decisions where it reasons.</p>
+  </div>
+</section>
+
+<section id="replay" class="band alt">
+  <p class="eyebrow"><span>02 / DECISION REPLAY</span><span>Recorded evidence, token by token</span></p>
+  <p class="kicker">FROM ONE TOKEN AT A TIME TO ONE BLOCK AT A TIME</p>
+  <h2>Watch a single decision being written.</h2>
+  <p class="lead">Five decisions of Alpamayo-R1.5 recorded on the Jetson AGX Thor. The baseline pays one pass of the 10B model per token. With the draft, each verification pass commits a whole run of tokens.</p>
+  <div class="replay" id="replay-app">
+    <div class="case-tabs" role="tablist" aria-label="Recorded decisions"></div>
+    <div class="replay-grid">
+      <div class="replay-scene">
+        <img id="case-img" alt="">
+        <p class="scene-meta"><span id="case-source"></span><span id="case-decision"></span></p>
+        <div class="controls">
+          <button class="btn primary" id="play">Play</button>
+          <button class="btn" id="reset">Reset</button>
+          <label class="speed">Speed
+            <select id="speed"><option value="1">real time</option><option value="0.5" selected>½ speed</option><option value="0.25">¼ speed</option></select>
+          </label>
+        </div>
+      </div>
+      <div class="lanes">
+        <article class="lane ar">
+          <header><h3>Autoregressive baseline</h3><span class="clock" id="ar-clock">0 ms</span></header>
+          <div class="progress"><i id="ar-bar"></i></div>
+          <p class="tokens" id="ar-tokens" aria-live="off"></p>
+          <p class="lane-meta" id="ar-meta"></p>
+        </article>
+        <article class="lane sp">
+          <header><h3>Ours: FlatRoPE draft, speculative</h3><span class="clock" id="sp-clock">0 ms</span></header>
+          <div class="progress"><i id="sp-bar"></i></div>
+          <p class="tokens" id="sp-tokens" aria-live="off"></p>
+          <p class="lane-meta" id="sp-meta"></p>
+        </article>
+        <div class="verdict" id="verdict"></div>
+      </div>
+    </div>
+    <noscript><p class="notes">The replay needs JavaScript. The recorded numbers are in the table above.</p></noscript>
+  </div>
+  <div class="notes">
+    <p><b>What is recorded and what is interpolated.</b> Token ids, the number of tokens committed at each verification step, and the total reasoning time of each decoder are measured. Times of individual tokens and steps were not logged, so the replay spreads each total evenly.</p>
+    <p><b>What a step contains.</b> Each step is one draft proposal of up to 15 tokens and one pass of the target; the count shown is what that pass committed. The rejected proposals themselves were not saved.</p>
+    <p><b>Special tokens.</b> <code>&lt;|cot_start|&gt;</code> comes out of the prefill for both decoders; <code>&lt;|traj_future_start|&gt;</code> hands over to the trajectory head.</p>
+  </div>
+</section>
+
+<section id="method" class="band">
+  <p class="eyebrow"><span>03 / HOW IT WORKS</span><span>A draft that reads differently, not a smaller copy</span></p>
+  <p class="kicker">TWO REASONERS</p>
+  <h2>Split the sentence by who can predict it.</h2>
+  <p class="lead">Most reasoning tokens in driving are routine: "keep lane since the lane is clear ahead". They follow from where the car has been and what has already been written. A few depend on what the cameras show right now. We give each kind to the model that is good at it.</p>
+  <div class="steps">
+    <article><span>01</span><h3>Draft and verify</h3><p>The draft proposes the next <i>K</i> tokens from the target's hidden states. The target verifies them in one pass and keeps the longest matching prefix, so an <i>n</i>-token sentence costs about <i>n / L</i> target passes instead of <i>n</i>, where <i>L</i> is the accepted length.</p></article>
+    <article><span>02</span><h3>FlatRoPE</h3><p>Copying the target's 3D rotary positions makes neighbouring image patches look almost identical to the draft, so its attention pools on the image. Plain 1D positions make every token distinguishable and move attention to the trajectory history and the generated text.</p></article>
+    <article><span>03</span><h3>Action-aware RL</h3><p>A short post-training stage samples the draft's rejected tokens, decodes the trajectory they would cause, and penalises the ones that move the plan. The draft learns to prefer driving terms over fluent filler.</p></article>
+  </div>
+
+  <div class="split">
+    <div>
+      <p class="kicker">WHERE THE DRAFT LOOKS</p>
+      <h3 class="sub">Image tokens are 96% of the prompt. The routine signal is in the other 4%.</h3>
+      <p>Share of the draft's first-layer attention, averaged over 32 heads and 200 validation clips. Switch the position encoding to see the budget move.</p>
+      <div class="toggle" role="group" aria-label="Position encoding">
+        <button data-rope="mrope" class="active">3D M-RoPE (mirrors the target)</button>
+        <button data-rope="flat">FlatRoPE (ours)</button>
+      </div>
+      <div class="bars" id="attn-bars" aria-live="polite"></div>
+      <p class="fine" id="attn-note"></p>
+    </div>
+    <figure class="plain">
+      <img src="assets/fig_prune_vs_flatrope.png" alt="Accepted length against the fraction of visual tokens the draft keeps, with and without retraining; pruning never exceeds the unpruned draft, and FlatRoPE is above both curves.">
+      <figcaption><b>Why not simply prune image tokens?</b> Pruning also shifts attention away from the image, but the accepted length does not rise, and it falls once fewer than a quarter of the visual tokens remain, with or without retraining. The dashed line is FlatRoPE.</figcaption>
+    </figure>
+  </div>
+
+  <div class="split reverse">
+    <figure class="plain">
+      <img src="assets/fig_aarl.png" alt="Action-aware RL: tokens sampled from the draft at rejected positions are mixed into the target's reasoning, the trajectory head decodes the resulting plan, and rollouts that change the trajectory are penalised.">
+      <figcaption><b>Action-aware RL.</b> Sampled draft tokens replace the target's tokens at the rejected positions; the trajectory head decodes the plan; the reward is the negative trajectory error plus a token-match bonus, with a KL anchor to the supervised draft.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">WHAT THE DRAFT SAYS</p>
+      <h3 class="sub">From connectives to driving terms.</h3>
+      <p>Before post-training, 127 of 404 rejections are fluent words with no driving content. The same positions after AARL:</p>
+      <div class="table-wrap">
+      <table class="data compact">
+        <thead><tr><th>Target's sentence</th><th>FlatRoPE</th><th>+ AARL</th></tr></thead>
+        <tbody>
+          <tr><td>Accelerate to proceed through the <mark>intersection</mark> since the straight traffic light is green</td><td><span class="chip bad">since</span></td><td><span class="chip good">intersection</span></td></tr>
+          <tr><td>… once established in the open left <mark>lane</mark> under wet, low-visibility conditions …</td><td><span class="chip bad">and</span></td><td><span class="chip good">lane</span></td></tr>
+          <tr><td>…, then <mark>match</mark> speed with right-lane traffic after merging.</td><td><span class="chip bad">then</span></td><td><span class="chip good">match</span></td></tr>
+          <tr><td>Keep distance to the <mark>lead</mark> vehicle since it is directly ahead in our lane</td><td><span class="chip bad">lane</span></td><td><span class="chip good">lead</span></td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+  <table class="data">
+    <caption>Where the draft is rejected · content words on 176 Alpamayo-R1.5 test clips, rejection rate within each word class</caption>
+    <thead><tr><th>Word class</th><th class="num">Tokens</th><th class="num">FlatRoPE</th><th class="num">3D M-RoPE</th><th>Reading</th></tr></thead>
+    <tbody>
+      <tr><td>Scene-dependent words</td><td class="num">1006</td><td class="num">130 (12.9%)</td><td class="num">130 (12.9%)</td><td>Looking less at the image costs nothing where the image decides the word.</td></tr>
+      <tr><td>Grammar words</td><td class="num">1303</td><td class="num">81 (6.2%)</td><td class="num">102 (7.8%)</td><td>The attention gained on text makes the proposal more coherent.</td></tr>
+      <tr><td>Decision verbs (after position 1)</td><td class="num">258</td><td class="num">16 (6.2%)</td><td class="num">12 (4.7%)</td><td>FlatRoPE alone is weaker here; this is what AARL targets.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="results" class="band alt">
+  <p class="eyebrow"><span>04 / RESULTS</span><span>Table 1 of the paper · mean of three training seeds</span></p>
+  <p class="kicker">FOUR VLAS, TWO DRAFT FAMILIES, TWO TEST SPLITS</p>
+  <h2>Longer accepted runs on every target.</h2>
+  <p class="lead">Accepted length <i>L</i> is the number of tokens committed per verification pass. Speedups are over the target's own autoregressive decoding on an L40S. On-shelf: held-out clips from the training distribution. Off-shelf: the target's official evaluation split.</p>
+  <div class="toggle" id="result-tabs" role="tablist" aria-label="Target model"></div>
+  <div class="table-wrap">
+  <table class="data results" id="result-table">
+    <thead>
+      <tr><th rowspan="2">Draft</th><th rowspan="2">Rotary positions</th><th rowspan="2" class="num">K</th><th colspan="3" class="group">On-shelf test</th><th colspan="3" class="group">Off-shelf test</th></tr>
+      <tr><th class="num">L</th><th class="num">Reasoning</th><th class="num">End-to-end</th><th class="num">L</th><th class="num">Reasoning</th><th class="num">End-to-end</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  <p class="fine" id="result-note"></p>
+  <div class="notes">
+    <p><b>Scope.</b> The gains from FlatRoPE and AARL are small in places and not uniform: on Alpamayo-R1 with the EAGLE-3 draft, FlatRoPE alone is 0.11 tokens below the 3D draft on-shelf, and on Alpamayo-R1 with DFlash the AARL row equals the FlatRoPE row to two decimals on-shelf. ORION's backbone is natively 1D, so it has no 3D row; AARL gives its largest gain there.</p>
+    <p><b>FlashDrive row.</b> The released FlashDrive drafter for Alpamayo-R1.5, evaluated with the same protocol.</p>
+  </div>
+</section>
+
+<section id="devices" class="band">
+  <p class="eyebrow"><span>05 / ACROSS DEVICES</span><span>Identical code on three GPUs</span></p>
+  <p class="kicker">JETSON AGX THOR · L40S · H100 NVL</p>
+  <h2>The accepted length travels with the model, not the hardware.</h2>
+  <p class="lead">On 300 official-split clips per target, accepted length is the same on all three devices to within 0.05 tokens. What changes is how much of each decision is prefill, which sets the end-to-end ceiling.</p>
+  <div class="toggle" id="device-tabs" role="tablist" aria-label="Device">
+    <button data-img="assets/offshelf_Thor.png" class="active">Jetson AGX Thor</button>
+    <button data-img="assets/offshelf_L40S.png">L40S</button>
+    <button data-img="assets/offshelf_H100_NVL.png">H100 NVL</button>
+  </div>
+  <figure class="plain wide"><img id="device-img" src="assets/offshelf_Thor.png" alt="Bar charts per target: accepted length, reasoning speedup and end-to-end speedup for the 3D M-RoPE, FlatRoPE and FlatRoPE + AARL drafts on the selected device."></figure>
+  <p class="kicker">MORE RACES</p>
+  <div class="gallery">
+    <figure><video controls preload="none" poster="assets/posters/r15_flatrope_c4fc875e_3gpu.jpg" src="assets/videos/r15_flatrope_c4fc875e_3gpu.mp4"></video><figcaption>Alpamayo-R1.5 on three GPUs, same scene</figcaption></figure>
+    <figure><video controls preload="none" poster="assets/posters/r1_flatrope_c4fc875e_3gpu.jpg" src="assets/videos/r1_flatrope_c4fc875e_3gpu.mp4"></video><figcaption>Alpamayo-R1 on three GPUs</figcaption></figure>
+    <figure><video controls preload="none" poster="assets/posters/autovla_aarl_nuplan_1006_2gpu.jpg" src="assets/videos/autovla_aarl_nuplan_1006_2gpu.mp4"></video><figcaption>AutoVLA with the AARL draft (nuPlan)</figcaption></figure>
+    <figure><video controls preload="none" poster="assets/posters/orion_aarl_route979_2gpu.jpg" src="assets/videos/orion_aarl_route979_2gpu.mp4"></video><figcaption>ORION with the AARL draft (Bench2Drive)</figcaption></figure>
+  </div>
+  <p class="fine">All recorded runs and per-GPU tables: <a href="gallery.html">demo gallery</a>.</p>
+</section>
+
+<section id="paper" class="band alt">
+  <p class="eyebrow"><span>06 / PAPER, CODE &amp; CHECKPOINTS</span><span>UNSW Sydney · Air Force Research Laboratory</span></p>
+  <div class="paper-grid">
+    <div>
+      <p class="kicker">RESEARCH PAPER</p>
+      <h2 class="paper-h">VLAs Acceleration with Reasoning-Aware Speculative Decoding</h2>
+      <p>Anh-Dung Dinh · Simon Khan · Flora D. Salim</p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">arXiv 2606.31160</a><a href="https://arxiv.org/pdf/2606.31160">PDF</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a></p>
+      <p class="abstract">Modern Vision-Language-Action (VLA) planners for autonomous driving emit a long autoregressive reasoning trace before producing a trajectory, incurring latency that is untenable under real-time driving constraints. We observe that driving reasoning has two qualitatively different modes: routine situations yield short, highly predictable traces, while unusual cases demand genuine grounding in visual context. We therefore split reasoning into two specialized paths cooperating under a speculative decoding framework: a routine reasoner (draft) that predicts the continuation from trajectory history and text prompt, and a heavy reasoner (the unmodified VLA target) that resolves novel cases from current visual evidence. Unlike standard speculative decoding, the draft is not a smaller replica of the target; the two are trained to read information differently. We realize this with FlatRoPE, a 1D rotary embedding that breaks the rotational symmetry of the target's 3D M-RoPE to redirect draft attention from visual tokens onto trajectory history, and Action-aware RL (AARL), a post-training stage whose action-quality reward raises draft acceptance rates. Across four driving VLAs, Alpamayo-R1, Alpamayo-R1.5, AutoVLA and ORION, we obtain a 3.47× reduction in reasoning latency without losing reasoning quality.</p>
+    </div>
+    <div>
+      <p class="kicker">CITE</p>
+      <div class="cite-box">
+        <div class="cite-actions"><button class="btn small" id="copy-bib">Copy BibTeX</button><span id="copy-state" aria-live="polite"></span></div>
+<pre id="bibtex">@article{dinh2026reasoningaware,
+  title         = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author        = {Dinh, Anh Dung and Khan, Simon and Salim, Flora},
+  journal       = {arXiv preprint arXiv:2606.31160},
+  eprint        = {2606.31160},
+  archivePrefix = {arXiv},
+  year          = {2026},
+  url           = {https://arxiv.org/abs/2606.31160}
+}</pre>
+      </div>
+      <p class="kicker">DRAFT CHECKPOINTS</p>
+      <ul class="ckpts">
+        <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt">Alpamayo-R1</a><span>DFlash, 4 layers, K = 16, FlatRoPE + AARL</span></li>
+        <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt">Alpamayo-R1.5</a><span>DFlash, 4 layers, K = 16, FlatRoPE + AARL</span></li>
+        <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt">Alpamayo-2 Edge</a><span>DFlash, 2 layers, K = 16, FlatRoPE</span></li>
+        <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt">AutoVLA</a><span>DFlash, 3 layers, K = 8, FlatRoPE + AARL</span></li>
+        <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt">ORION</a><span>DFlash, 4 layers, K = 16, FlatRoPE + AARL</span></li>
+      </ul>
+      <p class="fine">The evaluators download a missing checkpoint from the Hub on first use. The target models are not redistributed.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><b>Spec·VLA</b> Reasoning-aware speculative decoding for driving VLAs · Research demo · Recorded measurements</p>
+  <p>Demo latencies measured on an NVIDIA Jetson AGX Thor. Alpamayo and Cosmos are NVIDIA models; AutoVLA and ORION belong to their authors. This page is not affiliated with or endorsed by them.</p>
+</footer>
+</body>
+</html>

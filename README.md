@@ -1,6 +1,6 @@
 # VLAs Acceleration with Reasoning-Aware Speculative Decoding
 
-[Project page](https://dungdinhanh.github.io/reasoning_aware_spec_vla/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160)
+[Project page](https://cruiseresearchgroup.github.io/spec_reasoning_auto_driving/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160)
 
 **Anh-Dung Dinh**<sup>1</sup>, **Simon Khan**<sup>2</sup>, **Flora D. Salim**<sup>1</sup><br>
 <sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
@@ -10,8 +10,8 @@
 Code, checkpoints and demo for **FlatRoPE** (a 1D rotary draft that reads the trajectory history instead of the vision
 tokens) and **Action-aware RL (AARL)** post-training of speculative-decoding drafts, applied to four open driving VLAs:
 **Alpamayo-R1**, **Alpamayo-R1.5**, **AutoVLA** and **ORION**, plus the 2B **Alpamayo-2 Edge**. Across the four VLAs the
-reasoning step runs 3.47× faster on average with the output text unchanged. The project page with the demo videos is
-[`docs/index.md`](docs/index.md) (served by GitHub Pages from the `docs/` folder).
+reasoning step runs 3.47× faster on average with the output text unchanged. The project page (demo, an interactive token-by-token replay of recorded decisions, method and results) is
+[`docs/index.html`](docs/index.html), served by GitHub Pages from the `docs/` folder; the video gallery is [`docs/gallery.md`](docs/gallery.md).
 
 ## Demo: NVIDIA Jetson AGX Thor, three kinds of input, two VLAs
 
@@ -33,7 +33,7 @@ identical to the autoregressive baseline on all 12 decisions of every chapter.
 | handheld phone recording | Alpamayo-2 Edge (2B) | 6.7 | 2.8x | 1.32x |
 
 More videos (per-GPU races for Alpamayo-R1, AutoVLA and ORION on a Jetson AGX Thor, an L40S and an H100 NVL) are on the
-project page, [`docs/index.md`](docs/index.md).
+demo gallery, [`docs/gallery.md`](docs/gallery.md).
 
 ```
 reasoning_aware_spec_vla/
@@ -42,7 +42,7 @@ reasoning_aware_spec_vla/
 ├── orion/         ORION (LLaVA/LLaMA LM): DFlash / EAGLE-3 drafts, SFT + AARL trainers, evaluators
 ├── demo/          multi-GPU demo (Jetson AGX Thor / L40S / H100): per-decision runners, race-video renderer, test-off evaluators, figure scripts
 ├── checkpoints/   released drafts: manifests, table-row mapping, Hugging Face upload script (weights on the Hub)
-├── docs/          project page (index.md) and its assets (figures, GIF previews, compressed demo MP4s)
+├── docs/          project page (index.html, style.css, app.js), demo gallery (gallery.md) and their assets (figures, GIF previews, compressed demo MP4s)
 └── LICENSE        Apache-2.0 for our code (third-party terms listed below)
 ```
 
@@ -151,7 +151,7 @@ project page and `demo/`.
 
 `demo/` holds the per-decision runners that produced the race videos (AR vs speculative on the same frozen inputs, on a
 Jetson AGX Thor, an L40S and an H100 NVL), the renderer, the test-off evaluators used for the appendix figures and the
-figure scripts. Compressed sample videos and GIF previews are embedded in `docs/index.md`; the full-quality set (170 videos, 5.4 GB) is
+figure scripts. Compressed sample videos and GIF previews are embedded in `docs/gallery.md`; the full-quality set (170 videos, 5.4 GB) is
 distributed with the checkpoints.
 
 ## Third-party code and licences
