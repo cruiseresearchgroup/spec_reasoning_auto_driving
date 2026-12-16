@@ -6,7 +6,7 @@
 
 <sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
 
-[Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160) · [Code](https://github.com/dungdinhanh/reasoning_aware_spec_vla) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
+[Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160) · [Code](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
 
 ![Reasoning-aware speculative decoding framework: the target encodes visual features and trajectory data into tokens; a compact draft generates reasoning proposals from the trajectory history and text, the target verifies them against the visual evidence](assets/hook.png)
 
@@ -136,7 +136,7 @@ reasoning_aware_spec_vla/
   checkpoints/ manifests of the released drafts and the Hugging Face upload script
 ```
 
-Installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation) are in the [repository README](https://github.com/dungdinhanh/reasoning_aware_spec_vla#readme). Checkpoints: one FlatRoPE (+ AARL) draft per target on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts); the code downloads them automatically when the local file is missing.
+Installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation) are in the [repository README](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving#readme). Checkpoints: one FlatRoPE (+ AARL) draft per target on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts); the code downloads them automatically when the local file is missing.
 
 | target | checkpoint (link to the file on the Hub) | draft |
 |---|---|---|

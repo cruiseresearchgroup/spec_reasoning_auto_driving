@@ -18,7 +18,7 @@ vision-language-action models without changing their outputs (greedy verificatio
 Targets: NVIDIA Alpamayo-R1 (10B), Alpamayo-R1.5 (10B), Alpamayo-2 Edge (2B, Cosmos3-Edge backbone), AutoVLA, ORION.
 The target models are **not** included; download them from their original sources.
 
-Layout: `<target>/<draft>.pt`. Code, training recipes and evaluation scripts: https://github.com/dungdinhanh/reasoning_aware_spec_vla (its loaders download these files automatically when the local path `checkpoints/<target>/<draft>.pt` is missing).
+Layout: `<target>/<draft>.pt`. Code, training recipes and evaluation scripts: https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving (its loaders download these files automatically when the local path `checkpoints/<target>/<draft>.pt` is missing).
 
 | file | target | draft | held-out accepted tokens / step |
 |---|---|---|---|

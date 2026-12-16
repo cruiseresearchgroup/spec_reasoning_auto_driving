@@ -20,7 +20,7 @@
 <header class="nav">
   <a class="brand" href="#top">ReasonSpec<span class="brand-dot">-</span>VLA<span class="brand-caption">RESEARCH DEMO</span></a>
   <nav aria-label="Main navigation">
-    <a href="#demo">Demo</a><a href="#replay">Replay</a><a href="#method">Method</a><a href="#results">Results</a><a href="#devices">Devices</a><a href="#paper">Paper</a>
+    <a href="#demo">Demo</a><a href="#replay">Replay</a><a href="#method">Method</a><a href="#results">Results</a><a href="#devices">Devices</a><a href="#paper">Paper</a><a class="nav-gh" href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">GitHub</a>
   </nav>
 </header>
 
@@ -37,7 +37,7 @@
       <a class="btn" href="#replay">Step through a decision</a>
     </div>
     <div class="hero-paper">
-      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">Paper · arXiv 2606.31160</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a><a href="#paper">Cite</a></p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">Paper · arXiv 2606.31160</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">GitHub project</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a><a href="#paper">Cite</a></p>
       <div class="logos">
         <img src="assets/logos/unsw.png" alt="UNSW Sydney">
         <img class="tall" src="assets/logos/afrl.png" alt="Air Force Research Laboratory">
@@ -261,7 +261,7 @@
       <p class="kicker">RESEARCH PAPER</p>
       <h2 class="paper-h">VLAs Acceleration with Reasoning-Aware Speculative Decoding</h2>
       <p>Anh-Dung Dinh · Simon Khan · Flora D. Salim</p>
-      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">arXiv 2606.31160</a><a href="https://arxiv.org/pdf/2606.31160">PDF</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">Code</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a></p>
+      <p class="paper-links"><a href="https://arxiv.org/abs/2606.31160">arXiv 2606.31160</a><a href="https://arxiv.org/pdf/2606.31160">PDF</a><a href="https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving">GitHub project</a><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts">Checkpoints</a></p>
       <p class="abstract">Modern Vision-Language-Action (VLA) planners for autonomous driving emit a long autoregressive reasoning trace before producing a trajectory, incurring latency that is untenable under real-time driving constraints. We observe that driving reasoning has two qualitatively different modes: routine situations yield short, highly predictable traces, while unusual cases demand genuine grounding in visual context. We therefore split reasoning into two specialized paths cooperating under a speculative decoding framework: a routine reasoner (draft) that predicts the continuation from trajectory history and text prompt, and a heavy reasoner (the unmodified VLA target) that resolves novel cases from current visual evidence. Unlike standard speculative decoding, the draft is not a smaller replica of the target; the two are trained to read information differently. We realize this with FlatRoPE, a 1D rotary embedding that breaks the rotational symmetry of the target's 3D M-RoPE to redirect draft attention from visual tokens onto trajectory history, and Action-aware RL (AARL), a post-training stage whose action-quality reward raises draft acceptance rates. Across four driving VLAs, Alpamayo-R1, Alpamayo-R1.5, AutoVLA and ORION, we obtain a 3.47× reduction in reasoning latency without losing reasoning quality.</p>
     </div>
     <div>
