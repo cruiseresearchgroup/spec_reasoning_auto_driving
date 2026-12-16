@@ -12,6 +12,12 @@
 
 *The target model encodes visual features and trajectory data into tokens, which a compact draft model then uses to generate reasoning proposals. While the target keeps a broad visual focus, the draft prioritises the historical trajectory and text patterns to perform lightweight, routine reasoning. In a novel scenario the two disagree, the target rejects the proposal and a new round of proposals follows, so the output never changes.*
 
+## Full demo: NVIDIA Jetson AGX Thor, three kinds of input, two VLAs
+
+[![Full demo on an NVIDIA Jetson AGX Thor: autoregressive baseline vs. our FlatRoPE draft with speculative decoding for Alpamayo-R1.5 and Alpamayo-2 Edge, on a PhysicalAI-AV clip, a Sydney dashcam clip and a handheld phone recording](assets/posters/nvidia_thor_demo_preview.gif)](assets/videos/nvidia_thor_demo.mp4)
+
+Preview at 4× speed; click for the full video (2 min 43 s). All latencies measured on the Thor, 12 consecutive decisions per chapter; the reasoning text is identical to the autoregressive baseline on every decision. End-to-end speedup 1.41–1.51× for Alpamayo-R1.5 and 1.28–1.33× for Alpamayo-2 Edge (reasoning step 3.4–4.7× and 2.8–4.0×).
+
 ## Abstract
 
 Modern Vision-Language-Action (VLA) planners for autonomous driving emit a long autoregressive reasoning trace before producing a trajectory, incurring latency that is untenable under real-time driving constraints. We observe that driving reasoning has two qualitatively different modes: routine situations yield short, highly predictable traces, while unusual cases demand genuine grounding in visual context. We therefore split reasoning into two specialised paths cooperating under a speculative decoding framework: a routine reasoner (draft) that predicts the continuation from trajectory history and text prompt, and a heavy reasoner (the unmodified VLA target) that resolves novel cases from current visual evidence. Unlike standard speculative decoding, the draft is not a smaller replica of the target; the two are trained to read information differently. We realise this with **FlatRoPE**, a 1D rotary embedding that breaks the rotational symmetry of the target's 3D M-RoPE to redirect draft attention from visual tokens onto trajectory history, and **Action-aware RL (AARL)**, a post-training stage whose action-quality reward raises draft acceptance rates. Across four driving VLAs, Alpamayo-R1, Alpamayo-R1.5, AutoVLA and ORION, we obtain a 3.47× reduction in reasoning latency without losing reasoning quality.

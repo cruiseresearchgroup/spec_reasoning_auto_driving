@@ -13,6 +13,28 @@ tokens) and **Action-aware RL (AARL)** post-training of speculative-decoding dra
 reasoning step runs 3.47× faster on average with the output text unchanged. The project page with the demo videos is
 [`docs/index.md`](docs/index.md) (served by GitHub Pages from the `docs/` folder).
 
+## Demo: NVIDIA Jetson AGX Thor, three kinds of input, two VLAs
+
+[![Full demo on an NVIDIA Jetson AGX Thor: autoregressive baseline (left) vs. our FlatRoPE draft with speculative decoding (right) for Alpamayo-R1.5 and Alpamayo-2 Edge, on a PhysicalAI-AV clip, a Sydney dashcam clip and a handheld phone recording](docs/assets/posters/nvidia_thor_demo_preview.gif)](docs/assets/videos/nvidia_thor_demo.mp4)
+
+*Preview at 4× speed; click it for the full video ([`docs/assets/videos/nvidia_thor_demo.mp4`](docs/assets/videos/nvidia_thor_demo.mp4), 2 min 43 s).*
+
+Every latency is measured on the Thor (batch 1, bf16, 12 consecutive decisions per chapter). Left column: the model's own
+autoregressive decoding. Right column: the same model with our FlatRoPE draft and speculative decoding. The reasoning text is
+identical to the autoregressive baseline on all 12 decisions of every chapter.
+
+| input | model | accepted tokens / step | reasoning speedup | end-to-end speedup |
+|---|---|---|---|---|
+| PhysicalAI-AV dataset clip | Alpamayo-R1.5 (10B) | 10.0 | 4.7x | 1.41x |
+| PhysicalAI-AV dataset clip | Alpamayo-2 Edge (2B) | 9.0 | 3.9x | 1.28x |
+| Sydney dashcam (front camera only) | Alpamayo-R1.5 (10B) | 7.3 | 3.4x | 1.48x |
+| Sydney dashcam (front camera only) | Alpamayo-2 Edge (2B) | 9.4 | 4.0x | 1.33x |
+| handheld phone recording | Alpamayo-R1.5 (10B) | 10.9 | 3.8x | 1.51x |
+| handheld phone recording | Alpamayo-2 Edge (2B) | 6.7 | 2.8x | 1.32x |
+
+More videos (per-GPU races for Alpamayo-R1, AutoVLA and ORION on a Jetson AGX Thor, an L40S and an H100 NVL) are on the
+project page, [`docs/index.md`](docs/index.md).
+
 ```
 reasoning_aware_spec_vla/
 ├── alpamayo/      Alpamayo-R1 / R1.5: DFlash + EAGLE-3 drafts, FlatRoPE (1D) / 3D M-RoPE, SFT + AARL trainers, evaluators
@@ -125,7 +147,7 @@ over the target's own autoregressive decoding, on the on-shelf (held-out clips o
 (accepted tokens per step / end-to-end speedup). Jetson AGX Thor and H100 NVL measurements with identical code are in the
 project page and `demo/`.
 
-## Demo
+## Demo code
 
 `demo/` holds the per-decision runners that produced the race videos (AR vs speculative on the same frozen inputs, on a
 Jetson AGX Thor, an L40S and an H100 NVL), the renderer, the test-off evaluators used for the appendix figures and the
