@@ -35,13 +35,18 @@ Loading (DFlash): `load_draft_checkpoint` in `alpamayo/src/alpamayo_r1/models/df
 `dflash_draft_cosmos3.py` (Alpamayo-2 Edge); files hold `{state_dict, mask_token_id, num_draft_layers, block_size, ...}`,
 AARL files wrap the same under `state_dict`.
 
+Paper: [VLAs Acceleration with Reasoning-Aware Speculative Decoding](https://arxiv.org/abs/2606.31160) (arXiv:2606.31160).
+
 Authors: Anh-Dung Dinh (UNSW Sydney), Simon Khan (Air Force Research Laboratory), Flora D. Salim (UNSW Sydney).
 
 ```bibtex
 @article{dinh2026reasoningaware,
-  title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
-  author    = {Dinh, Anh-Dung and Khan, Simon and Salim, Flora D.},
-  year      = {2026},
-  note      = {Preprint}
+  title         = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author        = {Dinh, Anh Dung and Khan, Simon and Salim, Flora},
+  journal       = {arXiv preprint arXiv:2606.31160},
+  eprint        = {2606.31160},
+  archivePrefix = {arXiv},
+  year          = {2026},
+  url           = {https://arxiv.org/abs/2606.31160}
 }
 ```

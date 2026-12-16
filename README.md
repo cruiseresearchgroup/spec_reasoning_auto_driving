@@ -1,6 +1,6 @@
 # VLAs Acceleration with Reasoning-Aware Speculative Decoding
 
-[Project page](https://dungdinhanh.github.io/reasoning_aware_spec_vla/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · Paper: coming soon
+[Project page](https://dungdinhanh.github.io/reasoning_aware_spec_vla/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160)
 
 **Anh-Dung Dinh**<sup>1</sup>, **Simon Khan**<sup>2</sup>, **Flora D. Salim**<sup>1</sup><br>
 <sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
@@ -168,9 +168,12 @@ distributed with the checkpoints.
 
 ```bibtex
 @article{dinh2026reasoningaware,
-  title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
-  author    = {Dinh, Anh-Dung and Khan, Simon and Salim, Flora D.},
-  year      = {2026},
-  note      = {Preprint}
+  title         = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author        = {Dinh, Anh Dung and Khan, Simon and Salim, Flora},
+  journal       = {arXiv preprint arXiv:2606.31160},
+  eprint        = {2606.31160},
+  archivePrefix = {arXiv},
+  year          = {2026},
+  url           = {https://arxiv.org/abs/2606.31160}
 }
 ```

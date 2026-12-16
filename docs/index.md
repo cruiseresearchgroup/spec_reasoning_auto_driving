@@ -6,7 +6,7 @@
 
 <sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
 
-[Paper (coming soon)](#citation) · [Code](https://github.com/dungdinhanh/reasoning_aware_spec_vla) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
+[Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160) · [Code](https://github.com/dungdinhanh/reasoning_aware_spec_vla) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
 
 ![Reasoning-aware speculative decoding framework: the target encodes visual features and trajectory data into tokens; a compact draft generates reasoning proposals from the trajectory history and text, the target verifies them against the visual evidence](assets/hook.png)
 
@@ -151,9 +151,12 @@ Installation and the full command sequence (target-output caching → FlatRoPE S
 
 ```bibtex
 @article{dinh2026reasoningaware,
-  title     = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
-  author    = {Dinh, Anh-Dung and Khan, Simon and Salim, Flora D.},
-  year      = {2026},
-  note      = {Preprint}
+  title         = {VLAs Acceleration with Reasoning-Aware Speculative Decoding},
+  author        = {Dinh, Anh Dung and Khan, Simon and Salim, Flora},
+  journal       = {arXiv preprint arXiv:2606.31160},
+  eprint        = {2606.31160},
+  archivePrefix = {arXiv},
+  year          = {2026},
+  url           = {https://arxiv.org/abs/2606.31160}
 }
 ```
