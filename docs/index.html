@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>VLAs Acceleration with Reasoning-Aware Speculative Decoding</title>
+<title>ReasonSpec-VLA · VLAs Acceleration with Reasoning-Aware Speculative Decoding</title>
 <meta name="description" content="A small draft model writes the routine part of a driving VLA's reasoning from the trajectory history; the unmodified VLA verifies it against the cameras. Same text, 3.47x faster reasoning across four driving VLAs.">
 <meta name="citation_title" content="VLAs Acceleration with Reasoning-Aware Speculative Decoding">
 <meta name="citation_author" content="Anh Dung Dinh">
@@ -18,7 +18,7 @@
 </head>
 <body>
 <header class="nav">
-  <a class="brand" href="#top">Spec<span class="brand-dot">·</span>VLA<span class="brand-caption">RESEARCH DEMO</span></a>
+  <a class="brand" href="#top">ReasonSpec<span class="brand-dot">-</span>VLA<span class="brand-caption">RESEARCH DEMO</span></a>
   <nav aria-label="Main navigation">
     <a href="#demo">Demo</a><a href="#replay">Replay</a><a href="#method">Method</a><a href="#results">Results</a><a href="#devices">Devices</a><a href="#paper">Paper</a>
   </nav>
@@ -268,13 +268,14 @@
         <li><a href="https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt">ORION</a><span>DFlash, 4 layers, K = 16, FlatRoPE + AARL</span></li>
       </ul>
       <p class="fine">The evaluators download a missing checkpoint from the Hub on first use. The target models are not redistributed.</p>
+      <p class="fine"><b>On the name.</b> ReasonSpec-VLA is the short name of this project. It is a separate work from <a href="https://arxiv.org/abs/2507.22424">Spec-VLA</a> (relaxed acceptance for robot action tokens) and from <a href="https://arxiv.org/abs/2504.07891">SpecReason</a> (step-level speculative reasoning for text-only models): here the unmodified driving VLA verifies every reasoning token exactly.</p>
     </div>
   </div>
 </section>
 </main>
 
 <footer>
-  <p><b>Spec·VLA</b> Reasoning-aware speculative decoding for driving VLAs · Research demo · Recorded measurements</p>
+  <p><b>ReasonSpec-VLA</b> Reasoning-aware speculative decoding for driving VLAs · Research demo · Recorded measurements</p>
   <p>Demo latencies measured on an NVIDIA Jetson AGX Thor. Alpamayo and Cosmos are NVIDIA models; AutoVLA and ORION belong to their authors. This page is not affiliated with or endorsed by them.</p>
 </footer>
 </body>

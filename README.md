@@ -1,4 +1,4 @@
-# VLAs Acceleration with Reasoning-Aware Speculative Decoding
+# ReasonSpec-VLA: VLAs Acceleration with Reasoning-Aware Speculative Decoding
 
 [Project page](https://cruiseresearchgroup.github.io/spec_reasoning_auto_driving/) · [Checkpoints on Hugging Face](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160)
 
