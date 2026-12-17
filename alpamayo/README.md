@@ -366,7 +366,7 @@ python scripts/python/training/a2e/audit_a2e_reasoning.py --target_path ... --dr
     --uuids_file data/a2e/clip_lists/test.json --reasoning_only --out results/a2e_test_audit
 ```
 
-Released checkpoints (`checkpoints/alpamayo2_edge/`): FlatRoPE L2 K16 epoch 11, [`dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) on the Hugging Face Hub and downloaded automatically when the local file is missing (val 5.98 / test 5.64 / off-shelf 6.00 accepted
+Released checkpoints (`checkpoints/alpamayo2_edge/`): FlatRoPE L2 K16 epoch 11, [`dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) on the Hugging Face Hub and downloaded automatically when the local file is missing (val 5.98 / test 5.64 / off-shelf 6.00 accepted
 tokens per step on reasoning clips; reasoning speedup 3.2-3.3x on L40S, 2.5x on Jetson AGX Thor, end-to-end 1.4x on the Thor) and
 the 3D M-RoPE L2 K16 epoch 5 baseline (test 5.37 / off-shelf 5.70).
 

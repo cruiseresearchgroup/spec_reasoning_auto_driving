@@ -22,11 +22,11 @@ Layout: `<target>/<draft>.pt`. Code, training recipes and evaluation scripts: ht
 
 | file | target | draft | held-out accepted tokens / step |
 |---|---|---|---|
-| [`alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt) | Alpamayo-R1 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-on 5.03 / test-off 5.38 (SFT epoch 15: on 5.06 / off 5.31) |
-| [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) | Alpamayo-R1.5 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-off 6.66 (SFT epoch 8: on 5.80 / off 6.62) |
-| [`alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) | Alpamayo-2 Edge (2B) | DFlash L2, block 16, FlatRoPE | test 5.64 / test-off 6.00 (reasoning clips) |
-| [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) | AutoVLA | DFlash L3, block 8, FlatRoPE + AARL | test-off 2.74 (SFT: on 3.07 / off 2.73) |
-| [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) | ORION | DFlash L4, block 16, FlatRoPE + AARL | test-on 6.31 / test-off 4.04 |
+| [`alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt) | Alpamayo-R1 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-on 5.03 / test-off 5.38 (SFT epoch 15: on 5.06 / off 5.31) |
+| [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) | Alpamayo-R1.5 (10B) | DFlash L4, block 16, FlatRoPE + AARL | test-off 6.66 (SFT epoch 8: on 5.80 / off 6.62) |
+| [`alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) | Alpamayo-2 Edge (2B) | DFlash L2, block 16, FlatRoPE | test 5.64 / test-off 6.00 (reasoning clips) |
+| [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) | AutoVLA | DFlash L3, block 8, FlatRoPE + AARL | test-off 2.74 (SFT: on 3.07 / off 2.73) |
+| [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) | ORION | DFlash L4, block 16, FlatRoPE + AARL | test-on 6.31 / test-off 4.04 |
 
 One checkpoint per target model; Table 1 of the paper reports means over three training seeds, the numbers above are the values measured for each released file. `MANIFEST_*.tsv` list every checkpoint of the full release with md5; `HF_SELECTION.txt`
 names the five uploaded here.

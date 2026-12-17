@@ -4,7 +4,7 @@ from pathlib import Path
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--repo", required=True, help="e.g. my-org/spec-vla-drafts")
+    ap.add_argument("--repo", required=True, help="e.g. CRUISEResearchGroup/ReasonSpec-VLA")
     ap.add_argument("--folder", default=str(Path(__file__).resolve().parent), help="local checkpoints folder")
     ap.add_argument("--private", action="store_true", help="create the repo as private (recommended while under review)")
     ap.add_argument("--verify", action="store_true", help="only compare the remote repo with the local manifests")

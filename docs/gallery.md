@@ -6,7 +6,7 @@
 
 <sup>1</sup>School of Computer Science and Engineering, UNSW Sydney · <sup>2</sup>Air Force Research Laboratory
 
-[Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160) · [Code](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving) · [Checkpoints](https://huggingface.co/anhdungdinh/spec-vla-drafts) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
+[Paper (arXiv:2606.31160)](https://arxiv.org/abs/2606.31160) · [Code](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving) · [Checkpoints](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA) · [Watch](#watch-autoregressive-vs-ours-in-real-time) · [Demo videos](#demo-the-same-scene-autoregressive-vs-speculative-on-three-gpus) · [Results](#main-results)
 
 ![Reasoning-aware speculative decoding framework: the target encodes visual features and trajectory data into tokens; a compact draft generates reasoning proposals from the trajectory history and text, the target verifies them against the visual evidence](assets/hook.png)
 
@@ -101,7 +101,7 @@ Table 1 of the paper: accepted length L per verification step, reasoning speedup
 | ORION | EAGLE-3 (8) | FlatRoPE (native 1D) | 6.38 / 3.83× / 3.48× | 5.54 / 3.34× / 3.08× |
 | ORION | EAGLE-3 (8) | FlatRoPE + AARL (ours) | 6.64 / 3.98× / 3.60× | 5.64 / 3.39× / 3.12× |
 
-Every entry is a mean over three training seeds. One draft checkpoint per target (a single seed, with its own measured numbers) is on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts); the evaluators that reproduce the rows are in the repository (`alpamayo/scripts/python/evaluation`, `autovla/speculative_decoding`, `orion/`).
+Every entry is a mean over three training seeds. One draft checkpoint per target (a single seed, with its own measured numbers) is on the [Hugging Face Hub](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA); the evaluators that reproduce the rows are in the repository (`alpamayo/scripts/python/evaluation`, `autovla/speculative_decoding`, `orion/`).
 
 ## Across hardware: Jetson AGX Thor, L40S and H100 NVL
 
@@ -136,15 +136,15 @@ reasoning_aware_spec_vla/
   checkpoints/ manifests of the released drafts and the Hugging Face upload script
 ```
 
-Installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation) are in the [repository README](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving#readme). Checkpoints: one FlatRoPE (+ AARL) draft per target on the [Hugging Face Hub](https://huggingface.co/anhdungdinh/spec-vla-drafts); the code downloads them automatically when the local file is missing.
+Installation and the full command sequence (target-output caching → FlatRoPE SFT → AARL → evaluation) are in the [repository README](https://github.com/cruiseresearchgroup/spec_reasoning_auto_driving#readme). Checkpoints: one FlatRoPE (+ AARL) draft per target on the [Hugging Face Hub](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA); the code downloads them automatically when the local file is missing.
 
 | target | checkpoint (link to the file on the Hub) | draft |
 |---|---|---|
-| Alpamayo-R1 | [`alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt) | DFlash L4, K16, FlatRoPE + AARL |
-| Alpamayo-R1.5 | [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) | DFlash L4, K16, FlatRoPE + AARL |
-| Alpamayo-2 Edge | [`alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) | DFlash L2, K16, FlatRoPE |
-| AutoVLA | [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) | DFlash L3, K8, FlatRoPE + AARL |
-| ORION | [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/anhdungdinh/spec-vla-drafts/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) | DFlash L4, K16, FlatRoPE + AARL |
+| Alpamayo-R1 | [`alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo_r1/dflash_L4_b16_flatrope_aarl_e15_s18750.pt) | DFlash L4, K16, FlatRoPE + AARL |
+| Alpamayo-R1.5 | [`alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo_r15/dflash_L4_b16_flatrope_aarl_e8_s8250_offshelf.pt) | DFlash L4, K16, FlatRoPE + AARL |
+| Alpamayo-2 Edge | [`alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/alpamayo2_edge/dflash_L2_b16_flatrope_sft_e11.pt) | DFlash L2, K16, FlatRoPE |
+| AutoVLA | [`autovla/dflash_L3_b8_flatrope_aarl_s2500.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/autovla/dflash_L3_b8_flatrope_aarl_s2500.pt) | DFlash L3, K8, FlatRoPE + AARL |
+| ORION | [`orion/dflash_L4_b16_flatrope_aarl_final.pt`](https://huggingface.co/CRUISEResearchGroup/ReasonSpec-VLA/blob/main/orion/dflash_L4_b16_flatrope_aarl_final.pt) | DFlash L4, K16, FlatRoPE + AARL |
 
 
 ## Citation

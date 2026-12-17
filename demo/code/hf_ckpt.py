@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-HF_REPO = os.environ.get("SPEC_VLA_HF_REPO", "anhdungdinh/spec-vla-drafts")
+HF_REPO = os.environ.get("SPEC_VLA_HF_REPO", "CRUISEResearchGroup/ReasonSpec-VLA")
 HF_TARGETS = ("alpamayo_r1", "alpamayo_r15", "alpamayo2_edge", "autovla", "orion")
 
 
